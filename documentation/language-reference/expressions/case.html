@@ -446,6 +446,13 @@
 
                 
 
+                <li><a href="/documentation/language-reference/expressions/variance" class="">&nbsp;&nbsp;&nbsp;&nbsp;Variance</a></li>
+              
+                
+                
+
+                
+
                 <li><a href="/documentation/language-reference/expressions/let" class="">&nbsp;&nbsp;&nbsp;&nbsp;Let</a></li>
               
                 
@@ -583,6 +590,13 @@
 
       <section class="page__content" itemprop="text">
         
+          <aside class="sidebar__right sticky">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Case</h4></header>
+              <ul class="toc__menu"><li><a href="#scase">\scase</a></li><li><a href="#elim-in-case">\elim in \case</a></li><li><a href="#covariant-case-arguments">Covariant case arguments</a></li></ul>
+            </nav>
+          </aside>
+        
         <p>The basic syntax of case expressions looks like this:</p>
 
 <div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\case</span> e_1<span class="o">,</span> ... e_n <span class="k">\with</span> {
@@ -625,6 +639,23 @@ Thus, the following two snippets are equivalent if <span class="inl-highlight">e
 <div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\case</span> x <span class="k">\as</span> x<span class="o">,</span> e <span class="o">:</span> E <span class="k">\return</span> A <span class="k">\with</span> {
   <span class="o">|</span> pat<span class="o">,</span> pat&#39; <span class="o">=&gt;</span> result
 }</code></pre></div></div>
+
+<h2 id="covariant-case-arguments">Covariant case arguments</h2>
+
+<p>Arguments of case expressions are <a href="variance">invariant</a> by default, so a covariant variable cannot be used in them.
+To match a covariant argument, mark it with <span class="inl-highlight"><span class="o">:⁺</span></span> followed by its type, which can be replaced with <span class="inl-highlight"><span class="u">_</span></span>:</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\data</span> D <span class="o">|</span> con (n <span class="o">:⁺</span> Nat)
+
+<span class="k">\func</span> f (d <span class="o">:⁺</span> D) <span class="o">:</span> Nat <span class="o">=&gt;</span> <span class="k">\case</span> d <span class="o">:⁺</span> <span class="u">_</span> <span class="k">\with</span> {
+  <span class="o">|</span> con n <span class="o">=&gt;</span> <span class="n">0</span>
+}</code></pre></div></div>
+
+<p>The same syntax can be used with <span class="inl-highlight"><span class="k">\as</span></span>: <span class="inl-highlight"><span class="k">\case</span> d <span class="k">\as</span> x <span class="o">:⁺</span> <span class="u">_</span> <span class="k">\with</span> { ... }</span>.
+An argument of the form <span class="inl-highlight"><span class="k">\elim</span> x</span> has the same variance as the variable <span class="inl-highlight">x</span>.
+In this case, the only allowed type annotation is <span class="inl-highlight"><span class="u">_</span></span>, and its variance must match that of <span class="inl-highlight">x</span>.
+Variables bound by patterns of covariant arguments are covariant if the corresponding constructor parameters are covariant
+(see <a href="variance#pattern-matching">Pattern matching</a>).</p>
 
         
       </section>
@@ -674,7 +705,7 @@ Thus, the following two snippets are equivalent if <span class="inl-highlight">e
     
       
         
-          <li><a href="https://github.com/JetBrains/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+          <li><a href="https://github.com/arend-lang/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
         
       
         

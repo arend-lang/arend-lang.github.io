@@ -713,29 +713,22 @@ These definitions still can be referred to by their full names.</p>
   <span class="k">\open</span> M (f<span class="o">,</span>g)
   <span class="k">\func</span> h1 <span class="o">=&gt;</span> f
   <span class="k">\func</span> h2 <span class="o">=&gt;</span> g
-  <span class="k">\func</span> h3 <span class="o">=&gt;</span> M.h <span class="c">-- we can refer to M.h only by its full name.
-</span>
+  <span class="k">\func</span> h3 <span class="o">=&gt;</span> M.h <span class="c">-- we can refer to M.h only by its full name.</span>
 }
 <span class="k">\module</span> M2 <span class="k">\where</span> {
   <span class="k">\open</span> M <span class="k">\hiding</span> (f<span class="o">,</span>g)
-  <span class="k">\func</span> h1 <span class="o">=&gt;</span> M.f <span class="c">-- we can refer to M.f and M.g only by their full names.
-</span>
+  <span class="k">\func</span> h1 <span class="o">=&gt;</span> M.f <span class="c">-- we can refer to M.f and M.g only by their full names.</span>
   <span class="k">\func</span> h2 <span class="o">=&gt;</span> M.g
   <span class="k">\func</span> h3 <span class="o">=&gt;</span> h
 }
 <span class="k">\module</span> M3 <span class="k">\where</span> {
   <span class="k">\open</span> M1 (h1 <span class="k">\as</span> M1_h1<span class="o">,</span> h2)
   <span class="k">\open</span> M2 <span class="k">\using</span> (h2 <span class="k">\as</span> M2_h2) <span class="k">\hiding</span> (h3)
-  <span class="k">\func</span> k1 <span class="o">=&gt;</span> M1_h1 <span class="c">-- this refers to M1.h1
-</span>
-  <span class="k">\func</span> k2 <span class="o">=&gt;</span> h1 <span class="c">-- this refers to M2.h1
-</span>
-  <span class="k">\func</span> k3 <span class="o">=&gt;</span> h2 <span class="c">-- this refers to M1.h2
-</span>
-  <span class="k">\func</span> k4 <span class="o">=&gt;</span> M2_h2 <span class="c">-- this refers to M2.h2
-</span>
-  <span class="k">\func</span> k5 <span class="o">=&gt;</span> M1.h3 <span class="c">-- we can refer to M1.h3 only by its full name.
-</span>
+  <span class="k">\func</span> k1 <span class="o">=&gt;</span> M1_h1 <span class="c">-- this refers to M1.h1</span>
+  <span class="k">\func</span> k2 <span class="o">=&gt;</span> h1 <span class="c">-- this refers to M2.h1</span>
+  <span class="k">\func</span> k3 <span class="o">=&gt;</span> h2 <span class="c">-- this refers to M1.h2</span>
+  <span class="k">\func</span> k4 <span class="o">=&gt;</span> M2_h2 <span class="c">-- this refers to M2.h2</span>
+  <span class="k">\func</span> k5 <span class="o">=&gt;</span> M1.h3 <span class="c">-- we can refer to M1.h3 only by its full name.</span>
 }</code></pre></div></div>
 
 <p>Note that if you open a module <span class="inl-highlight">M</span> inside a module <span class="inl-highlight">M&#39;</span> and then open <span class="inl-highlight">M&#39;</span> inside <span class="inl-highlight">M&#39;&#39;</span>, then definitions from <span class="inl-highlight">M</span> will not be visible in <span class="inl-highlight">M&#39;&#39;</span>.
@@ -746,28 +739,23 @@ You need to explicitly open <span class="inl-highlight">M</span> inside <span cl
 <p>If you have several files, you can use the <span class="inl-highlight"><span class="k">\import</span></span> command to make one of them visible in another.
 For example, suppose that we have files <span class="inl-highlight">A.ard</span>, <span class="inl-highlight">B.ard</span>, a directory <span class="inl-highlight">Dir</span>, and a file <span class="inl-highlight">Dir/C.ard</span> with the following content:</p>
 
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">-- A.ard
-</span>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">-- A.ard</span>
 <span class="k">\func</span> a1 <span class="o">=&gt;</span> <span class="n">0</span>
 <span class="k">\func</span> a2 <span class="o">=&gt;</span> <span class="n">0</span>
   <span class="k">\where</span> <span class="k">\func</span> a3 <span class="o">=&gt;</span> <span class="n">0</span></code></pre></div></div>
 
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">-- Dir/C.ard
-</span>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">-- Dir/C.ard</span>
 <span class="k">\import</span> A
 
 <span class="k">\func</span> c1 <span class="o">=&gt;</span> a1
 <span class="k">\func</span> c2 <span class="o">=&gt;</span> a2.a3</code></pre></div></div>
 
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">-- B.ard
-</span>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">-- B.ard</span>
 <span class="k">\import</span> Dir.C
 
 <span class="k">\func</span> b1 <span class="o">=&gt;</span> c1
-<span class="c">-- \func b2 =&gt; a1 -- definitions from file A are not visible
-</span>
-<span class="c">-- \func b3 =&gt; A.a1 -- you cannot refer to definitions from file A by their full names.
-</span>
+<span class="c">-- \func b2 =&gt; a1 -- definitions from file A are not visible</span>
+<span class="c">-- \func b3 =&gt; A.a1 -- you cannot refer to definitions from file A by their full names.</span>
 <span class="k">\func</span> b4 <span class="o">=&gt;</span> Dir.C.c2 <span class="c">-- you can refer to definitions from file Dir/C.ard by their full names.</span></code></pre></div></div>
 
 <p>The <span class="inl-highlight"><span class="k">\import</span></span> command also opens the content of the imported file.
@@ -775,12 +763,10 @@ You can use the same syntax as for <span class="inl-highlight"><span class="k">\
 If you want only to import a file and not to open any definitions, you can write <span class="inl-highlight"><span class="k">\import</span> X ()</span>.
 Then you can refer to definitions from the file <span class="inl-highlight">X</span> by their full names:</p>
 
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">-- X.ard
-</span>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">-- X.ard</span>
 <span class="k">\func</span> f <span class="o">=&gt;</span> <span class="n">0</span></code></pre></div></div>
 
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">-- Y.ard
-</span>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">-- Y.ard</span>
 <span class="k">\import</span> X()
 
 <span class="k">\func</span> f <span class="o">=&gt;</span> X.f</code></pre></div></div>
@@ -833,7 +819,7 @@ Then you can refer to definitions from the file <span class="inl-highlight">X</s
     
       
         
-          <li><a href="https://github.com/JetBrains/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+          <li><a href="https://github.com/arend-lang/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
         
       
         

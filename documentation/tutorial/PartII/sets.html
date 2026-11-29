@@ -673,10 +673,8 @@ Note that the definition of surjection requires the propositional truncation.</p
       <span class="o">|</span> in a <span class="o">=&gt;</span> a
   }
 
-<span class="c">-- Note that \Sigma (a : A) (f a = b) is not
-</span>
-<span class="c">-- necessarily a proposition and should be truncated.
-</span>
+<span class="c">-- Note that \Sigma (a : A) (f a = b) is not</span>
+<span class="c">-- necessarily a proposition and should be truncated.</span>
 <span class="k">\func</span> isSur {A B <span class="o">:</span> <span class="kt">\Set</span>} (f <span class="o">:</span> A <span class="o">-&gt;</span> B) <span class="o">:</span> <span class="kt">\Prop</span> <span class="o">=&gt;</span>
      <span class="k">\Pi</span> (b <span class="o">:</span> B) <span class="o">-&gt;</span> Trunc (<span class="k">\Sigma</span> (a <span class="o">:</span> A) (f a <span class="o">=</span> b))
   <span class="c">-- \Pi (b : B) -&gt;        \Sigma (a : A) (f a = b)</span></code></pre></div></div>
@@ -746,8 +744,7 @@ values on equivalent constructors coincide. For example, the following definitio
 does not typecheck, because <span class="inl-highlight">intEx (pos <span class="n">0</span>)</span> is 3, but 
 <span class="inl-highlight">intEx (neg <span class="n">0</span>)</span> is 7:</p>
 
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">-- This does not typecheck!
-</span>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">-- This does not typecheck!</span>
 <span class="k">\func</span> intEx (z <span class="o">:</span> Int) <span class="o">:</span> Nat
   <span class="o">|</span> pos n <span class="o">=&gt;</span> <span class="n">3</span>
   <span class="o">|</span> neg n <span class="o">=&gt;</span> <span class="n">7</span></code></pre></div></div>
@@ -801,8 +798,7 @@ satisfying the condition that equivalent elements are mapped to equal elements. 
 the proof of the condition omitted and using simplified syntax (the full definition is given below)
 we can write:</p>
 
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">-- A simplification. This is not intended to be typechecking.
-</span>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">-- A simplification. This is not intended to be typechecking.</span>
 <span class="k">\func</span> f (x <span class="o">:</span> A/~) <span class="o">:</span> B
    <span class="o">|</span> in~ a <span class="o">=&gt;</span> b</code></pre></div></div>
 
@@ -901,7 +897,7 @@ that the function maps equivalent elements to equal values.</p>
     
       
         
-          <li><a href="https://github.com/JetBrains/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+          <li><a href="https://github.com/arend-lang/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
         
       
         

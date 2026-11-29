@@ -19,7 +19,7 @@
 
 
 <!-- begin _includes/seo.html --><title>Arend 1.2.0 released - Arend Theorem Prover</title>
-<meta name="description" content="We implemented a few features related to classes and pattern matching. One of these features is pattern matching on idp : a = a, which can be used instead of the J operator.  Language updates:    Implemented pattern matching on idp. This feature can be used instead of the J operator to define functions on path types. This is a standard feature in other proof assistants, but was missing from Arend since it has a different definition of path types.   New keyword \noclassifying can be used to define classes without classifying fields. Such classes are similar to Agda’s modules and Coq’s sections.   The type of a field can be overridden with a subtype in a subclass using new keyword \override.   Variables can be eliminated in \case expressions now.   Implemented constructor synonyms.   It is possible now to implement fields using pattern matching.   We decided to make \Prop proof relevant in general (but it is still proof irrelevant in some cases). The implementation in 1.1.0 was incorrect and it turns out that it is impossible to implement it without loss of the normalization property.   Now, fields and implementations in a class are typechecked in the order they are specified (before now implementations were typechecked after fields).   Plugin updates:    Fixed some problems with pattern generator and implemented case split for \Sigma-types and records.   It is possible now to adjust the verbosity of pretty printer in error messages.">
+<meta name="description" content="We implemented a few features related to classes and pattern matching. One of these features is pattern matching on idp : a = a, which can be used instead of the J operator.">
 
 
 
@@ -30,7 +30,7 @@
 <meta property="og:url" content="https://arend-lang.github.io/2019/12/16/Arend-1.2.0-released.html">
 
 
-  <meta property="og:description" content="We implemented a few features related to classes and pattern matching. One of these features is pattern matching on idp : a = a, which can be used instead of the J operator.  Language updates:    Implemented pattern matching on idp. This feature can be used instead of the J operator to define functions on path types. This is a standard feature in other proof assistants, but was missing from Arend since it has a different definition of path types.   New keyword \noclassifying can be used to define classes without classifying fields. Such classes are similar to Agda’s modules and Coq’s sections.   The type of a field can be overridden with a subtype in a subclass using new keyword \override.   Variables can be eliminated in \case expressions now.   Implemented constructor synonyms.   It is possible now to implement fields using pattern matching.   We decided to make \Prop proof relevant in general (but it is still proof irrelevant in some cases). The implementation in 1.1.0 was incorrect and it turns out that it is impossible to implement it without loss of the normalization property.   Now, fields and implementations in a class are typechecked in the order they are specified (before now implementations were typechecked after fields).   Plugin updates:    Fixed some problems with pattern generator and implemented case split for \Sigma-types and records.   It is possible now to adjust the verbosity of pretty printer in error messages.">
+  <meta property="og:description" content="We implemented a few features related to classes and pattern matching. One of these features is pattern matching on idp : a = a, which can be used instead of the J operator.">
 
 
 
@@ -194,7 +194,7 @@ The implementation in 1.1.0 was incorrect and it turns out that it is <a href="h
   
     <li>
       <a href="#2026">
-        <strong>2026</strong> <span class="taxonomy__count">2</span>
+        <strong>2026</strong> <span class="taxonomy__count">3</span>
       </a>
     </li>
   
@@ -242,6 +242,29 @@ The implementation in 1.1.0 was incorrect and it turns out that it is <a href="h
   <section id="2026" class="taxonomy__section">
     <h2 class="archive__subtitle">2026</h2>
     <div class="entries-list">
+      
+        
+
+
+
+
+<div class="list__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/2026/11/28/Arend-1.13.0-released.html" rel="permalink">Arend 1.13.0 released
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">This release adds directed type theory to the language: covariant binders, the directed interval and directed paths, directed higher inductive types, and a h...</p>
+  </article>
+</div>
+
       
         
 
@@ -318,11 +341,7 @@ and substantial additions to arend-l...</p>
 
 
     <p class="archive__item-excerpt p-summary" itemprop="description">This release focuses primarily on internal enhancements aimed at improving overall stability.
-
-Language updates:
-
-
-  Introduce Arend server that store the st...</p>
+</p>
   </article>
 </div>
 
@@ -354,17 +373,7 @@ Language updates:
 
 
     <p class="archive__item-excerpt p-summary" itemprop="description">Language updates:
-
-
-  Bug fixes and minor improvements
-
-
-Plugin updates:
-
-
-  Keyword documentation
-  Improved change signature refactoring
-  Improved move re...</p>
+</p>
   </article>
 </div>
 
@@ -396,13 +405,7 @@ Plugin updates:
 
 
     <p class="archive__item-excerpt p-summary" itemprop="description">Language updates:
-
-
-  Properties in \Sigma-types
-  Definition parameters are visible in the \where block
-  Global level declarations
-  Infix patterns
-  Axiom...</p>
+</p>
   </article>
 </div>
 
@@ -426,12 +429,7 @@ Plugin updates:
 
 
     <p class="archive__item-excerpt p-summary" itemprop="description">Language updates:
-
-
-  Improved performance
-  Inference of unique implicit arguments
-  Coercion between paths and functions
-  A convenient syntax for defining...</p>
+</p>
   </article>
 </div>
 
@@ -487,13 +485,7 @@ Check it out to learn about the features of IntelliJ Arend that speed-up theorem
 
 
     <p class="archive__item-excerpt p-summary" itemprop="description">Language updates:
-
-
-  Type synonyms
-  Arrays
-  Pattern matching in lambdas and \let expressions
-  Multiple level parameters
-  Ability to change levels in sub...</p>
+</p>
   </article>
 </div>
 
@@ -716,10 +708,7 @@ One of these features is pattern matching on idp : a = a, which can be used inst
 
 
     <p class="archive__item-excerpt p-summary" itemprop="description">Arend now has proof irrelevant universe of proposition and the plugin can run the typechecker automatically in background.
-
-Language updates:
-
-  \Prop is now...</p>
+</p>
   </article>
 </div>
 
@@ -743,11 +732,7 @@ Language updates:
 
 
     <p class="archive__item-excerpt p-summary" itemprop="description">The first version of Arend is released!
-
-It implements the following features:
-
-  Path types based on the interval type.
-  Higher inductive types, including ...</p>
+</p>
   </article>
 </div>
 
@@ -779,7 +764,7 @@ It implements the following features:
     
       
         
-          <li><a href="https://github.com/JetBrains/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+          <li><a href="https://github.com/arend-lang/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
         
       
         

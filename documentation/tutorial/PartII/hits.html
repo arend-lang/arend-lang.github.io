@@ -800,8 +800,7 @@ In particular, the loops <span class="inl-highlight">x <span class="o">=</span> 
 This group <span class="inl-highlight">pi1(X<span class="o">,</span> x)</span> is called <em>the fundamental group</em> of <span class="inl-highlight">X</span>. In the Arend standard library the 
 corresponding instance of the class <span class="inl-highlight">Group</span> is called <span class="inl-highlight">Aut</span>.</p>
 
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">-- The instance of &#39;Group&#39; defined in &#39;Algebra.Group.Aut&#39; 
-</span>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">-- The instance of &#39;Group&#39; defined in &#39;Algebra.Group.Aut&#39; </span>
 <span class="k">\instance</span> Aut {A <span class="o">:</span> <span class="kt">\1-Type</span>} (a <span class="o">:</span> A) <span class="o">:</span> Group (a <span class="o">=</span> a)
   <span class="o">|</span> ide <span class="o">=&gt;</span> idp
   <span class="o">|</span> <span class="o">*</span> <span class="o">=&gt;</span> <span class="o">*&gt;</span>
@@ -836,18 +835,15 @@ isomorphic for all <span class="inl-highlight">x y <span class="o">:</span> X</s
 <span class="k">\truncated</span> <span class="k">\data</span> Trunc0 (A <span class="o">:</span> <span class="kt">\Type</span>) <span class="o">:</span> <span class="kt">\Set</span>
   <span class="o">|</span> trunc A
 
-<span class="c">-- Equivalently, we can truncate &#39;x = x&#39;.
-</span>
-<span class="c">-- The group structure &#39;Aut&#39; can be straightforwardly translated to this case.
-</span>
+<span class="c">-- Equivalently, we can truncate &#39;x = x&#39;.</span>
+<span class="c">-- The group structure &#39;Aut&#39; can be straightforwardly translated to this case.</span>
 <span class="k">\func</span> pi1&#39; (X <span class="o">:</span> <span class="kt">\Type</span>) (x <span class="o">:</span> X) <span class="o">:</span> <span class="kt">\Set</span> <span class="o">=&gt;</span> Trunc0 (x <span class="o">=</span> x)</code></pre></div></div>
 
 <p>Exercise 3 implies that <span class="inl-highlight">pi1</span> maps connected pointed spaces to groups:</p>
 
 <div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\func</span> isConnected (X <span class="o">:</span> <span class="kt">\Type</span>) <span class="o">=&gt;</span> <span class="k">\Pi</span> (x y <span class="o">:</span> X) <span class="o">-&gt;</span> TruncP (x <span class="o">=</span> y)
 
-<span class="c">-- The class &#39;Pointed&#39; is defined in &#39;Homotopy.Pointed&#39;.
-</span>
+<span class="c">-- The class &#39;Pointed&#39; is defined in &#39;Homotopy.Pointed&#39;.</span>
 <span class="k">\func</span> pi1 (A <span class="o">:</span> <span class="k">\Sigma</span> (X <span class="o">:</span> Pointed) (isConnected X)) <span class="o">:</span> Group  <span class="o">=&gt;</span> pi1-1 (Trunc1 A.<span class="n">1</span>) (trunc base)</code></pre></div></div>
 
 <p>As we will see later in this module, there is an inverse function <span class="inl-highlight">K1 <span class="o">:</span> Group <span class="o">-&gt;</span> <span class="k">\Sigma</span> (X <span class="o">:</span> Pointed) (isConnected X)</span>, called
@@ -959,18 +955,15 @@ are mutually inverse.</p>
 <div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\func</span> code {G <span class="o">:</span> Group.{u}} (x <span class="o">:</span> K1 G) <span class="o">:</span> <span class="kt">\Set</span> u <span class="k">\elim</span> x
   <span class="o">|</span> base <span class="o">=&gt;</span> G
   <span class="o">|</span> loop g j <span class="o">=&gt;</span> Equiv-to-= (rightMulEquiv g) <span class="o">@</span> j 
-             <span class="c">-- &#39;Equiv-to-=&#39; is essentially &#39;iso&#39;.
-</span>
+             <span class="c">-- &#39;Equiv-to-=&#39; is essentially &#39;iso&#39;.</span>
   <span class="o">|</span> relation g g&#39; i j <span class="o">=&gt;</span> <span class="g">{?}</span></code></pre></div></div>
 
 <p>It remains to define a filling of the square with sides <span class="inl-highlight">Equiv-to-= (rightMulEquiv g)</span> (top), <span class="inl-highlight">Equiv-to-= (rightMulEquiv g&#39;)</span> (right),
 <span class="inl-highlight">Equiv-to-= (rightMulEquiv (g <span class="o">*</span> g&#39;))</span> (bottom), <span class="inl-highlight">idp</span> (left). The function <span class="inl-highlight">Cube2.map</span> allows to construct
 such filling out of a proof that <span class="inl-highlight">code</span> preserves the relation <span class="inl-highlight">path (loop g) <span class="o">*&gt;</span> path (loop g&#39;) <span class="o">=</span> path (loop (g <span class="o">*</span> g&#39;))</span>.</p>
 
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">-- Proof that &#39;code&#39; preserves the relation on loops.
-</span>
-<span class="c">-- path (\lam i =&gt; code (loop g i)) *&gt; path (\lam i =&gt; code (loop g&#39; i)) = path (\lam i =&gt; code (loop (g * g&#39;) i))
-</span>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">-- Proof that &#39;code&#39; preserves the relation on loops.</span>
+<span class="c">-- path (\lam i =&gt; code (loop g i)) *&gt; path (\lam i =&gt; code (loop g&#39; i)) = path (\lam i =&gt; code (loop (g * g&#39;) i))</span>
 <span class="k">\func</span> equivPathComposition {G <span class="o">:</span> Group} (g g&#39; <span class="o">:</span> G)
   <span class="o">:</span> (Equiv-to-= (rightMulEquiv g)) <span class="o">*&gt;</span> (Equiv-to-= (rightMulEquiv g&#39;)) <span class="o">=</span> (Equiv-to-= (rightMulEquiv (g <span class="o">*</span> g&#39;)))
 <span class="o">=&gt;</span> <span class="g">{?}</span>
@@ -1036,7 +1029,7 @@ parts of the proof for the circle. It can be found in the Arend standard library
     
       
         
-          <li><a href="https://github.com/JetBrains/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+          <li><a href="https://github.com/arend-lang/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
         
       
         

@@ -446,6 +446,13 @@
 
                 
 
+                <li><a href="/documentation/language-reference/expressions/variance" class="">&nbsp;&nbsp;&nbsp;&nbsp;Variance</a></li>
+              
+                
+                
+
+                
+
                 <li><a href="/documentation/language-reference/expressions/let" class="active">&nbsp;&nbsp;&nbsp;&nbsp;Let</a></li>
               
                 
@@ -644,6 +651,15 @@ For example, the following code will not work because <span class="inl-highlight
 <p>This can be useful when the actual value of the variable is not important.
 For example, this is usually the case when it is a proof of some fact.</p>
 
+<h1 id="covariant-clauses">Covariant clauses</h1>
+
+<p>Clauses of let expressions are <a href="variance">invariant</a> by default, that is, their expressions cannot refer to covariant variables.
+A clause can be made covariant by writing <span class="inl-highlight"><span class="o">=&gt;⁺</span></span> (or <span class="inl-highlight"><span class="o">=&gt;</span><span class="o">+</span></span>) instead of <span class="inl-highlight"><span class="o">=&gt;</span></span>:</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\func</span> test (y <span class="o">:⁺</span> Nat) <span class="o">=&gt;</span> <span class="k">\let</span> x <span class="o">=&gt;⁺</span> y <span class="k">\in</span> x</code></pre></div></div>
+
+<p>Variables defined in covariant clauses are covariant.</p>
+
         
       </section>
 
@@ -692,7 +708,7 @@ For example, this is usually the case when it is a proof of some fact.</p>
     
       
         
-          <li><a href="https://github.com/JetBrains/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+          <li><a href="https://github.com/arend-lang/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
         
       
         

@@ -446,6 +446,13 @@
 
                 
 
+                <li><a href="/documentation/language-reference/expressions/variance" class="">&nbsp;&nbsp;&nbsp;&nbsp;Variance</a></li>
+              
+                
+                
+
+                
+
                 <li><a href="/documentation/language-reference/expressions/let" class="">&nbsp;&nbsp;&nbsp;&nbsp;Let</a></li>
               
                 
@@ -586,7 +593,7 @@
           <aside class="sidebar__right sticky">
             <nav class="toc">
               <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Universes</h4></header>
-              <ul class="toc__menu"><li><a href="#homotopy-levels">Homotopy levels</a></li><li><a href="#universe-placement-rules">Universe placement rules</a></li><li><a href="#level-polymorphism">Level polymorphism</a></li><li><a href="#multiple-level-parameters">Multiple level parameters</a></li><li><a href="#level-inference">Level inference</a></li></ul>
+              <ul class="toc__menu"><li><a href="#homotopy-levels">Homotopy levels</a></li><li><a href="#universe-placement-rules">Universe placement rules</a></li><li><a href="#categories">Categories</a><ul><li><a href="#release-rule">Release rule</a></li></ul></li><li><a href="#level-polymorphism">Level polymorphism</a></li><li><a href="#multiple-level-parameters">Multiple level parameters</a></li><li><a href="#level-inference">Level inference</a></li></ul>
             </nav>
           </aside>
         
@@ -644,9 +651,14 @@ corresponds to the untruncated universe <span class="inl-highlight"><span class=
 Note that if <span class="inl-highlight">B <span class="o">:</span> <span class="kt">\Prop</span></span>, then <span class="inl-highlight">(<span class="k">\Pi</span> (x <span class="o">:</span> A) <span class="o">-&gt;</span> B) <span class="o">:</span> <span class="kt">\Prop</span></span> for any <span class="inl-highlight">A</span>.</li>
   <li>If 0 ≤ h &lt; ∞, then <span class="inl-highlight"><span class="k">\h-Type</span> p <span class="o">:</span> <span class="k">\(h+1)-Type</span> (p+1)</span>.</li>
   <li><span class="inl-highlight"><span class="kt">\Prop</span> <span class="o">:</span> <span class="kt">\Set</span> <span class="n">0</span></span>, which is the same as <span class="inl-highlight"><span class="kt">\Prop</span> <span class="o">:</span> <span class="kt">\0-Type</span> <span class="n">0</span></span>.</li>
-  <li><span class="inl-highlight"><span class="kt">\Type</span> p <span class="o">:</span> <span class="kt">\Type</span> (p+1)</span> (the untruncated universe stays untruncated).</li>
+  <li><span class="inl-highlight"><span class="kt">\Type</span> p <span class="o">:</span> <span class="kt">\Cat</span> (p+1)</span> and <span class="inl-highlight"><span class="kt">\Cat</span> p <span class="o">:</span> <span class="kt">\Cat</span> (p+1)</span> (see <a href="#categories">Categories</a>).</li>
   <li>If <span class="inl-highlight">A <span class="o">:</span> I <span class="o">-&gt;</span> <span class="k">\h-Type</span> p</span>, then <span class="inl-highlight">Path A a a&#39; <span class="o">:</span> <span class="k">\max(-1,h-1)-Type</span> p</span>.
-In particular, if <span class="inl-highlight">A <span class="o">:</span> <span class="kt">\Set</span> p</span>, then <span class="inl-highlight">a <span class="o">=</span> a&#39; <span class="o">:</span> <span class="kt">\Prop</span></span>.</li>
+In particular, if <span class="inl-highlight">A <span class="o">:</span> <span class="kt">\Set</span> p</span>, then <span class="inl-highlight">a <span class="o">=</span> a&#39; <span class="o">:</span> <span class="kt">\Prop</span></span>.
+If <span class="inl-highlight">A <span class="o">:</span> I <span class="o">-&gt;</span> <span class="kt">\Cat</span> p</span>, then <span class="inl-highlight">Path A a a&#39; <span class="o">:</span> <span class="kt">\Type</span> p</span>.</li>
+  <li>If <span class="inl-highlight">C <span class="o">:</span> DI <span class="o">-&gt;⁺</span> <span class="k">\h-Type</span> p</span> or <span class="inl-highlight">C <span class="o">:</span> DI <span class="o">-&gt;⁺</span> <span class="kt">\Cat</span> p</span>, then <span class="inl-highlight">DPath C a b</span> has the same homotopy level as <span class="inl-highlight">C</span>
+(or ∞ if <span class="inl-highlight">C</span> is a family of categories) and predicative level <span class="inl-highlight">p</span>.</li>
+  <li>A path type or a directed path type that refers to <a href="variance">covariant</a> variables of the context lives in the infinite universe <span class="inl-highlight"><span class="kt">\Type</span></span>
+unless these variables are bound by a <span class="inl-highlight"><span class="k">\Pi</span></span>- or a <span class="inl-highlight"><span class="k">\Sigma⁺</span></span>-type (see <a href="#release-rule">Release rule</a>).</li>
   <li>If <span class="inl-highlight">D</span> is a data type and <span class="inl-highlight">A_1 <span class="o">:</span> <span class="k">\h_1-Type</span> p_1<span class="o">,</span> ...<span class="o">,</span> A_k <span class="o">:</span> <span class="k">\h_k-Type</span> p_k</span> are types of parameters
 of constructors of <span class="inl-highlight">D</span>, then predicative level of <span class="inl-highlight">D</span> is the maximum over <span class="inl-highlight"><span class="n">0</span><span class="o">,</span> p_1<span class="o">,</span> ...<span class="o">,</span> p_k</span>.
 If <span class="inl-highlight">D</span> has conditions, equalising a constructor on two ends of the interval type, then homotopy level of 
@@ -657,6 +669,63 @@ is the maximum over <span class="inl-highlight">-1<span class="o">,</span> h_1<s
 of unimplemented fields of <span class="inl-highlight">C</span> (including fields of superclasses), then its predicative level is the maximum 
 over <span class="inl-highlight"><span class="n">0</span><span class="o">,</span> p_1<span class="o">,</span> ...<span class="o">,</span> p_k</span> and its homotopy level is the maximum over <span class="inl-highlight">-1<span class="o">,</span> h_1<span class="o">,</span> ...<span class="o">,</span> h_k</span>.</li>
 </ul>
+
+<h2 id="categories">Categories</h2>
+
+<p>Arend has a hierarchy of universes of <em>categories</em> <span class="inl-highlight"><span class="kt">\Cat</span> p</span> parameterized by a predicative level <span class="inl-highlight">p</span>.
+The level can be written as a suffix (<span class="inl-highlight"><span class="kt">\Cat0</span></span>) or as an argument (<span class="inl-highlight"><span class="kt">\Cat</span> <span class="n">0</span></span>, <span class="inl-highlight"><span class="kt">\Cat</span> u</span>, <span class="inl-highlight"><span class="kt">\Cat</span> (<span class="k">\suc</span> u)</span>),
+and <span class="inl-highlight"><span class="kt">\Cat</span></span> without a level denotes the universe of infinite predicative level.
+Universes <span class="inl-highlight"><span class="kt">\Cat</span></span> do not have a homotopy level.</p>
+
+<p>Every type is a category, that is, <span class="inl-highlight"><span class="kt">\Type</span> p</span> is a subtype of <span class="inl-highlight"><span class="kt">\Cat</span> p</span>.
+Elements of a category <span class="inl-highlight">C <span class="o">:</span> <span class="kt">\Cat</span></span> are its objects, and morphisms between objects <span class="inl-highlight">x y <span class="o">:</span> C</span> are
+<a href="../prelude#directed-interval-and-directed-paths">directed paths</a> <span class="inl-highlight">x ~&gt; y</span>.
+Functors between categories are functions that are <a href="variance">covariant</a> in their arguments, that is, elements of <span class="inl-highlight">C <span class="o">-&gt;⁺</span> D</span>.
+Universes are ordered as follows: <span class="inl-highlight"><span class="kt">\Prop</span> ≤ <span class="kt">\Set</span> p ≤ <span class="kt">\Type</span> p ≤ <span class="kt">\Cat</span> p</span>, and <span class="inl-highlight"><span class="kt">\Cat</span> p ≤ <span class="kt">\Cat</span> q</span> if p ≤ q.
+The universe <span class="inl-highlight"><span class="kt">\Type</span> p</span> is a category but not a type, so <span class="inl-highlight"><span class="kt">\Type</span> p <span class="o">:</span> <span class="kt">\Cat</span> (p+1)</span> and <span class="inl-highlight"><span class="kt">\Cat</span> p <span class="o">:</span> <span class="kt">\Cat</span> (p+1)</span>:</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\func</span> test1.{u} <span class="o">:</span> <span class="kt">\Cat</span> (<span class="k">\suc</span> u) <span class="o">=&gt;</span> <span class="kt">\Type</span> u
+<span class="k">\func</span> test2.{u} <span class="o">:</span> <span class="kt">\Cat</span> (<span class="k">\suc</span> u) <span class="o">=&gt;</span> <span class="kt">\Cat</span> u
+<span class="k">\func</span> test3 (A <span class="o">:</span> <span class="kt">\Type</span>) <span class="o">:</span> <span class="kt">\Cat</span> <span class="o">=&gt;</span> A</code></pre></div></div>
+
+<p>The types <span class="inl-highlight"><span class="kt">\Type</span> p <span class="o">:</span> <span class="kt">\Type</span> (p+1)</span> and <span class="inl-highlight"><span class="kt">\Cat</span> p <span class="o">:</span> <span class="kt">\Type</span> (p+1)</span> are not valid.</p>
+
+<p>Types are placed in universes of categories according to the following rules:</p>
+
+<ul>
+  <li>The homotopy level of a <span class="inl-highlight"><span class="k">\Pi</span></span>-type is the homotopy level of its codomain.
+So <span class="inl-highlight">C <span class="o">-&gt;⁺</span> D</span> lives in <span class="inl-highlight"><span class="kt">\Cat</span></span> if <span class="inl-highlight">D</span> does, and <span class="inl-highlight">X <span class="o">-&gt;</span> Nat</span> is a set for every <span class="inl-highlight">X <span class="o">:</span> <span class="kt">\Cat</span></span>.</li>
+  <li>An invariant <span class="inl-highlight"><span class="k">\Sigma</span></span>-type is a type even if its components are categories,
+while a <span class="inl-highlight"><span class="k">\Sigma⁺</span></span>-type is a category if one of its components is.
+For example, if <span class="inl-highlight">X <span class="o">:</span> <span class="kt">\Cat</span></span>, then <span class="inl-highlight"><span class="k">\Sigma</span> (x <span class="o">:</span> X) Nat <span class="o">:</span> <span class="kt">\Type</span></span> and <span class="inl-highlight"><span class="k">\Sigma⁺</span> (x <span class="o">:</span> X) Nat <span class="o">:</span> <span class="kt">\Cat</span></span>.</li>
+  <li>Similarly, invariant parameters of constructors do not contribute to the universe of a data type, while covariant parameters do.
+A <a href="../definitions/hits#directed-higher-inductive-types">directed higher inductive type</a> is a category.</li>
+  <li>Since fields of records and classes are invariant, records and classes are always types.</li>
+</ul>
+
+<p>Many definitions in <a href="../prelude">Prelude</a> accept categories. In particular, <span class="inl-highlight">Path</span>, <span class="inl-highlight"><span class="o">=</span></span>, <span class="inl-highlight">idp</span>, <span class="inl-highlight"><span class="o">@</span></span>, <span class="inl-highlight">coe</span>, and <span class="inl-highlight">coe2</span>
+can be applied to categories.
+If <span class="inl-highlight">C <span class="o">:</span> <span class="kt">\Cat</span> p</span> and <span class="inl-highlight">a b <span class="o">:</span> C</span>, then both <span class="inl-highlight">a <span class="o">=</span> b</span> and <span class="inl-highlight">a ~&gt; b</span> live in <span class="inl-highlight"><span class="kt">\Type</span> p</span>.</p>
+
+<h3 id="release-rule">Release rule</h3>
+
+<p>A path type (<span class="inl-highlight"><span class="o">=</span></span>, <span class="inl-highlight">Path</span>, <span class="inl-highlight">~&gt;</span>, or <span class="inl-highlight">DPath</span>) that refers to <a href="variance">covariant</a> variables of the context
+lives in the infinite universe <span class="inl-highlight"><span class="kt">\Type</span></span>:</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\func</span> test (x <span class="o">:⁺</span> Nat) <span class="o">:</span> <span class="kt">\Type</span> <span class="o">=&gt;</span> x <span class="o">=</span> x  <span class="c">-- \Set0 is not allowed here</span></code></pre></div></div>
+
+<p>However, when the covariant variables are bound by a <span class="inl-highlight"><span class="k">\Pi</span></span>-type or by previous components of a <span class="inl-highlight"><span class="k">\Sigma⁺</span></span>-type,
+they are <em>released</em>, that is, the universe of the codomain (respectively, of the component) is computed as if these variables were invariant.
+A variable is released only if its own type does not refer to covariant variables.
+For example, the following functions typecheck:</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\func</span> test1.{u} {C D <span class="o">:</span> <span class="kt">\Cat</span> u} (a b <span class="o">:</span> C <span class="o">-&gt;⁺</span> D) <span class="o">:</span> <span class="kt">\Type</span> u <span class="o">=&gt;</span> <span class="k">\Pi</span> (x <span class="o">:⁺</span> C) <span class="o">-&gt;</span> a x <span class="o">=</span> b x
+<span class="k">\func</span> test2.{u} {C <span class="o">:</span> <span class="kt">\Cat</span> u} (x <span class="o">:</span> C) <span class="o">:</span> <span class="kt">\Cat</span> u <span class="o">=&gt;</span> <span class="k">\Sigma⁺</span> (y <span class="o">:</span> C) (x <span class="o">=</span> y)
+<span class="k">\func</span> test3.{u} {C D <span class="o">:</span> <span class="kt">\Cat</span> u} (a b <span class="o">:</span> C <span class="o">-&gt;⁺</span> D) <span class="o">:</span> <span class="kt">\Cat</span> u <span class="o">=&gt;</span> <span class="k">\Sigma⁺</span> (x <span class="o">:</span> C) (a x <span class="o">=</span> b x)</code></pre></div></div>
+
+<p>But the following one does not since the path type is not bound by a <span class="inl-highlight"><span class="k">\Pi</span></span>- or a <span class="inl-highlight"><span class="k">\Sigma⁺</span></span>-type:</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\func</span> test.{u} {C D <span class="o">:</span> <span class="kt">\Cat</span> u} (a b <span class="o">:</span> C <span class="o">-&gt;⁺</span> D) <span class="o">:</span> C <span class="o">-&gt;⁺</span> <span class="kt">\Type</span> u <span class="o">=&gt;</span> <span class="k">\lam</span> (x <span class="o">:⁺</span> C) <span class="o">=&gt;</span> a x <span class="o">=</span> b x</code></pre></div></div>
 
 <h2 id="level-polymorphism">Level polymorphism</h2>
 
@@ -761,7 +830,7 @@ expressions are always equivalent.</p>
     
       
         
-          <li><a href="https://github.com/JetBrains/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+          <li><a href="https://github.com/arend-lang/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
         
       
         

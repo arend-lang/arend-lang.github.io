@@ -628,8 +628,7 @@ The only difference between <span class="inl-highlight">p_i</span> and <span cla
 <span class="k">\func</span> test2 <span class="o">=&gt;</span> R.f_1
 <span class="k">\func</span> test3 <span class="o">=&gt;</span> R.p_1
 
-<span class="c">-- p_1 is not in scope in the following function:
-</span>
+<span class="c">-- p_1 is not in scope in the following function:</span>
 <span class="c">-- \func test4 =&gt; p_1</span></code></pre></div></div>
 
 <p>It is also possible to write <span class="inl-highlight"><span class="k">\field</span> f_i <span class="o">:</span> B_i</span> instead of <span class="inl-highlight"><span class="o">|</span> f_i <span class="o">:</span> B_i</span>, but there is a difference between these notations, which is discussed <a href="#properties">below</a>.</p>
@@ -879,8 +878,7 @@ For example, the following code does not work:</p>
 
 <span class="k">\record</span> S <span class="k">\extends</span> R {
   <span class="k">\default</span> x <span class="o">=&gt;</span> <span class="n">0</span>
-  <span class="k">\default</span> p <span class="o">=&gt;</span> idp <span class="c">-- does not work
-</span>
+  <span class="k">\default</span> p <span class="o">=&gt;</span> idp <span class="c">-- does not work</span>
 }</code></pre></div></div>
 
 <p>To fix this, the first default implementation must be given a name and in the second one its type must be explicitly specified:</p>
@@ -915,16 +913,34 @@ For example, the following code does not work:</p>
 
 <h2 id="levels">Levels</h2>
 
-<p>It is possible to specify levels of a super class:</p>
+<p>Fields of records and classes may have types in universes without levels such as <span class="inl-highlight"><span class="kt">\Type</span></span>.
+Such records are not bounded by universe levels, that is, they live in the infinite universe <span class="inl-highlight"><span class="kt">\Type</span></span>.
+If an element of a record is needed in a finite universe, levels of its unbounded fields can be specified with <span class="inl-highlight">.{...}</span>.
+The levels are assigned to the fields with unbounded universes in the order in which they are defined:</p>
 
 <div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\record</span> R
   <span class="o">|</span> A <span class="o">:</span> <span class="kt">\Type</span>
-  <span class="o">|</span> B <span class="o">:</span> <span class="kt">\1-Type</span>
-  <span class="o">|</span> C <span class="o">:</span> <span class="kt">\Type1</span>
+  <span class="o">|</span> B <span class="o">:</span> <span class="kt">\Type</span>
+  <span class="o">|</span> a <span class="o">:</span> A
 
-<span class="k">\record</span> S <span class="k">\extends</span> R (<span class="n">0</span><span class="o">,</span><span class="n">0</span>)</code></pre></div></div>
+<span class="k">\func</span> test1 <span class="o">:</span> <span class="kt">\Type3</span> <span class="o">=&gt;</span> R.{<span class="n">2</span><span class="o">,</span><span class="n">1</span>}
+<span class="k">\func</span> test2 (r <span class="o">:</span> R.{<span class="n">0</span><span class="o">,</span><span class="n">1</span>}) <span class="o">:</span> <span class="kt">\Type0</span> <span class="o">=&gt;</span> r.A
+<span class="k">\func</span> test3 (r <span class="o">:</span> R.{<span class="n">0</span><span class="o">,</span><span class="n">1</span>}) <span class="o">:</span> R.{<span class="n">1</span><span class="o">,</span><span class="n">1</span>} <span class="o">=&gt;</span> r</code></pre></div></div>
 
-<p>Now, if we have <span class="inl-highlight">s <span class="o">:</span> S</span>, then <span class="inl-highlight">s.A <span class="o">:</span> <span class="kt">\Set0</span></span>, <span class="inl-highlight">s.B <span class="o">:</span> <span class="kt">\1-Type0</span></span>, and <span class="inl-highlight">s.C <span class="o">:</span> <span class="kt">\Set1</span></span>.</p>
+<p>If a record has its own <a href="../expressions/universes#level-polymorphism">level parameters</a>, they come first:</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\record</span> R&#39;.{s} (C <span class="o">:</span> <span class="kt">\Type</span> s) (A <span class="o">:</span> <span class="kt">\Type</span>)
+
+<span class="k">\func</span> test <span class="o">:</span> R&#39;.{<span class="n">0</span><span class="o">,</span><span class="n">1</span>} <span class="o">=&gt;</span> <span class="k">\new</span> R&#39; Nat <span class="kt">\Set0</span></code></pre></div></div>
+
+<p>Levels of implemented fields are skipped, so <span class="inl-highlight">R.{<span class="n">1</span>} { <span class="o">|</span> B <span class="o">=&gt;</span> Nat }</span> specifies the level of <span class="inl-highlight">A</span>.
+It is an error to specify more levels than there are unbounded fields and level parameters.</p>
+
+<p>Level arguments of a super class can be specified in the same way:</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\record</span> P.{u} (C <span class="o">:</span> <span class="kt">\Type</span> u) (c <span class="o">:</span> C)
+
+<span class="k">\record</span> Q.{u} <span class="k">\extends</span> P.{u}</code></pre></div></div>
 
         
       </section>
@@ -974,7 +990,7 @@ For example, the following code does not work:</p>
     
       
         
-          <li><a href="https://github.com/JetBrains/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+          <li><a href="https://github.com/arend-lang/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
         
       
         

@@ -717,8 +717,7 @@ non-implemented fields and the level drops by one: <span class="inl-highlight">M
 <p>Consider one more example, the class <span class="inl-highlight">Functor</span> of functors. Unlike <span class="inl-highlight"><span class="kt">\Type</span></span>, the universe
 <span class="inl-highlight"><span class="kt">\Set</span></span> cannot be used with the infinite level, so it always requires an explicit predicative level:</p>
 
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\class</span> Functor.{l} (F <span class="o">:</span> <span class="kt">\Set</span> l <span class="o">-&gt;</span> <span class="kt">\Set</span> l) <span class="c">-- \Set is almost the same as \Type, we will discuss the difference later
-</span>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\class</span> Functor.{l} (F <span class="o">:</span> <span class="kt">\Set</span> l <span class="o">-&gt;</span> <span class="kt">\Set</span> l) <span class="c">-- \Set is almost the same as \Type, we will discuss the difference later</span>
   <span class="o">|</span> fmap {A B <span class="o">:</span> <span class="kt">\Set</span> l} <span class="o">:</span> (A <span class="o">-&gt;</span> B) <span class="o">-&gt;</span> F A <span class="o">-&gt;</span> F B</code></pre></div></div>
 
 <p>The level of <span class="inl-highlight">Functor.{l}</span> will be <span class="inl-highlight"><span class="kt">\Type</span> (<span class="k">\suc</span> l)</span> even if the field <span class="inl-highlight">F</span> is
@@ -833,21 +832,17 @@ A specification <span class="inl-highlight">P</span> is <em>complete</em> for <s
 <p>For example, assume we want to write specification for a function <span class="inl-highlight">fac <span class="o">:</span> Nat <span class="o">-&gt;</span> Nat</span> that computes
 the factorial of a number:</p>
 
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">-- P1 is correct specification for &#39;fac&#39;, but incomplete.
-</span>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">-- P1 is correct specification for &#39;fac&#39;, but incomplete.</span>
 <span class="k">\func</span> P1 (f <span class="o">:</span> Nat <span class="o">-&gt;</span> Nat) <span class="o">=&gt;</span> f <span class="n">3</span> <span class="o">=</span> <span class="n">6</span>
-<span class="c">-- P2 is complete, but not correct.
-</span>
+<span class="c">-- P2 is complete, but not correct.</span>
 <span class="k">\func</span> P2 (f <span class="o">:</span> Nat <span class="o">-&gt;</span> Nat) <span class="o">=&gt;</span> Empty
-<span class="c">-- P3 -- correct and complete specification for &#39;fac&#39;.
-</span>
+<span class="c">-- P3 -- correct and complete specification for &#39;fac&#39;.</span>
 <span class="k">\func</span> P3 (f <span class="o">:</span> Nat <span class="o">-&gt;</span> Nat) <span class="o">=&gt;</span> <span class="k">\Sigma</span> (f <span class="n">0</span> <span class="o">=</span> <span class="n">1</span>) (<span class="k">\Pi</span> (n <span class="o">:</span> Nat) <span class="o">-&gt;</span> f (suc n) <span class="o">=</span> suc n <span class="o">*</span> f n)</code></pre></div></div>
 
 <p>Another example of a correct and complete specification for a sort function:</p>
 
 <div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\func</span> P (f <span class="o">:</span> List A <span class="o">-&gt;</span> List A) <span class="o">=&gt;</span> <span class="k">\Pi</span> (xs <span class="o">:</span> List A) <span class="o">-&gt;</span> <span class="k">\Sigma</span> (isSorted (f xs)) (isPerm (f xs) xs)
-<span class="c">-- where &#39;isSorted xs&#39; is true iff  &#39;xs&#39; is sorted and
-</span>
+<span class="c">-- where &#39;isSorted xs&#39; is true iff  &#39;xs&#39; is sorted and</span>
 <span class="c">-- &#39;isPerm xs ys&#39; is true iff &#39;xs&#39; is a permutation of &#39;ys&#39;.</span></code></pre></div></div>
 
 <p>Of course, specifications must always be correct, but one may opt for working with incomplete specifications
@@ -1082,7 +1077,7 @@ The full proof can be found <a href="code/sort.ard">here</a>.</p>
     
       
         
-          <li><a href="https://github.com/JetBrains/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+          <li><a href="https://github.com/arend-lang/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
         
       
         

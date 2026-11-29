@@ -552,11 +552,9 @@ It can take some arguments which specify the returned random number.</p>
 
 <p>Examples:</p>
 
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>random <span class="c">-- returns a random number.
-</span>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>random <span class="c">-- returns a random number.</span>
 
-random n <span class="c">-- returns a random number between 0 and `n`
-</span>
+random n <span class="c">-- returns a random number between 0 and `n`</span>
 
 random (l<span class="o">,</span>u) <span class="c">-- returns a random number between `l` and `u`</span></code></pre></div></div>
 
@@ -570,22 +568,17 @@ In the IDE, it will open a tool window and display the argument.</p>
 <div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\import</span> Debug.Meta
 <span class="k">\import</span> Meta (run)
 
-<span class="c">-- A defined meta
-</span>
+<span class="c">-- A defined meta</span>
 <span class="k">\meta</span> runTimed m <span class="o">=&gt;</span> run {
-  <span class="c">-- Record the start time
-</span>
+  <span class="c">-- Record the start time</span>
   <span class="k">\let</span> startTime <span class="o">=&gt;</span> time<span class="o">,</span>
-  <span class="c">-- Type check the input and print it
-</span>
+  <span class="c">-- Type check the input and print it</span>
   println m<span class="o">,</span>
-  <span class="c">-- Calculate the elapsed time and print it
-</span>
+  <span class="c">-- Calculate the elapsed time and print it</span>
   println (time Nat.- startTime)
 }
 
-<span class="c">-- Usage
-</span>
+<span class="c">-- Usage</span>
 <span class="k">\func</span> test <span class="o">=&gt;</span> runTimed (<span class="n">114</span> Nat.<span class="o">+</span> <span class="n">514</span>)</code></pre></div></div>
 
         
@@ -636,7 +629,7 @@ In the IDE, it will open a tool window and display the argument.</p>
     
       
         
-          <li><a href="https://github.com/JetBrains/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+          <li><a href="https://github.com/arend-lang/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
         
       
         

@@ -1,0 +1,883 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.24.0 by Michael Rose
+  Copyright 2013-2020 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+<html lang="en" class="no-js">
+<head>
+    <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5P98');</script>
+<!-- End Google Tag Manager -->
+    
+<meta charset="utf-8">
+
+
+<!-- begin _includes/seo.html --><title>Variance - Arend Theorem Prover</title>
+<meta name="description" content="The Arend Theorem Prover">
+
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Arend Theorem Prover">
+<meta property="og:title" content="Variance">
+<meta property="og:url" content="https://arend-lang.github.io/documentation/language-reference/expressions/variance.html">
+
+
+  <meta property="og:description" content="The Arend Theorem Prover">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://arend-lang.github.io/documentation/language-reference/expressions/variance.html">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="Arend Theorem Prover Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    
+</head>
+
+<body class="layout--single">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5P98"
+                  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<nav class="skip-links" aria-label="Skip links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+
+
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
+        
+        <a class="site-title" href="/">
+          Arend Theorem Prover
+          
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a
+                href="/about"
+                
+                
+              >About</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/documentation"
+                
+                
+              >Documentation</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/documentation/getting-started/download"
+                
+                
+              >Download</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/arend-lib"
+                
+                
+              >Arend Library</a>
+            </li></ul>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+<div class="initial-content">
+    
+
+
+
+<div id="main" role="main">
+  
+
+  <div class="sidebar sticky">
+  
+  
+    
+      
+      
+      
+      
+    
+    
+      
+
+
+
+<nav class="nav__list">
+  
+  <input id="ac-toc" name="accordion-toc" type="checkbox" />
+  <label for="ac-toc">Toggle Menu</label>
+
+  
+  
+  
+  
+
+  
+  
+  
+
+  <ul class="nav__items">
+    
+      <li>
+        
+          
+          
+
+          <a href="/documentation/getting-started"><span class="nav__sub-title">Getting Started</span></a>
+        
+
+        
+        <ul>
+          
+            
+            
+
+            
+
+            <li><a href="/documentation/getting-started/arend-features" class="">Arend features</a></li>
+
+            
+            
+            
+          
+            
+            
+
+            
+
+            <li><a href="/documentation/getting-started/download" class="">Downloading Arend</a></li>
+
+            
+            
+            
+          
+            
+            
+
+            
+
+            <li><a href="/documentation/getting-started/started" class="">Creating first project</a></li>
+
+            
+            
+            
+          
+            
+            
+
+            
+
+            <li><a href="/documentation/getting-started/libraries" class="">Arend libraries</a></li>
+
+            
+            
+            
+          
+            
+            
+
+            
+
+            <li><a href="/documentation/getting-started/intellij-arend-tutorial" class="">Short tutorial</a></li>
+
+            
+            
+            
+          
+        </ul>
+        
+      </li>
+    
+      <li>
+        
+          
+          
+
+          <a href="/documentation/tutorial"><span class="nav__sub-title">Tutorial</span></a>
+        
+
+        
+        <ul>
+          
+            
+            
+
+            
+
+            <li><a href="/documentation/tutorial/PartI" class="">Part I: Dependent Types</a></li>
+
+            
+            
+            
+          
+            
+            
+
+            
+
+            <li><a href="/documentation/tutorial/PartII" class="">Part II: Homotopy Type Theory</a></li>
+
+            
+            
+            
+          
+        </ul>
+        
+      </li>
+    
+      <li>
+        
+          
+          
+
+          <a href="/documentation/standard-tactics"><span class="nav__sub-title">Standard metas</span></a>
+        
+
+        
+        <ul>
+          
+            
+            
+
+            
+
+            <li><a href="/documentation/standard-tactics/meta" class="">Unclassified metas</a></li>
+
+            
+            
+            
+          
+            
+            
+
+            
+
+            <li><a href="/documentation/standard-tactics/paths-meta" class="">Paths metas</a></li>
+
+            
+            
+            
+          
+            
+            
+
+            
+
+            <li><a href="/documentation/standard-tactics/function-meta" class="">Functional metas</a></li>
+
+            
+            
+            
+          
+            
+            
+
+            
+
+            <li><a href="/documentation/standard-tactics/algebra-meta" class="">Algebraic metas</a></li>
+
+            
+            
+            
+          
+            
+            
+
+            
+
+            <li><a href="/documentation/standard-tactics/logic-meta" class="">Logical metas</a></li>
+
+            
+            
+            
+          
+            
+            
+
+            
+
+            <li><a href="/documentation/standard-tactics/debug-meta" class="">Debugging metas</a></li>
+
+            
+            
+            
+          
+        </ul>
+        
+      </li>
+    
+      <li>
+        
+          
+          
+
+          <a href="/documentation/language-reference"><span class="nav__sub-title">Language Reference</span></a>
+        
+
+        
+        <ul>
+          
+            
+            
+
+            
+
+            <li><a href="/documentation/language-reference/lexical-structure" class="">Lexical structure</a></li>
+
+            
+            
+            
+          
+            
+            
+
+            
+
+            <li><a href="/documentation/language-reference/definitions" class="">Definitions</a></li>
+
+            
+            
+            
+          
+            
+            
+
+            
+
+            <li><a href="/documentation/language-reference/expressions" class="">Expressions</a></li>
+
+            
+            
+            
+              
+                
+                
+
+                
+
+                <li><a href="/documentation/language-reference/expressions/goals" class="">&nbsp;&nbsp;&nbsp;&nbsp;Goals</a></li>
+              
+                
+                
+
+                
+
+                <li><a href="/documentation/language-reference/expressions/universes" class="">&nbsp;&nbsp;&nbsp;&nbsp;Universes</a></li>
+              
+                
+                
+
+                
+
+                <li><a href="/documentation/language-reference/expressions/pi" class="">&nbsp;&nbsp;&nbsp;&nbsp;Pi types</a></li>
+              
+                
+                
+
+                
+
+                <li><a href="/documentation/language-reference/expressions/sigma" class="">&nbsp;&nbsp;&nbsp;&nbsp;Sigma types</a></li>
+              
+                
+                
+
+                
+
+                <li><a href="/documentation/language-reference/expressions/variance" class="active">&nbsp;&nbsp;&nbsp;&nbsp;Variance</a></li>
+              
+                
+                
+
+                
+
+                <li><a href="/documentation/language-reference/expressions/let" class="">&nbsp;&nbsp;&nbsp;&nbsp;Let</a></li>
+              
+                
+                
+
+                
+
+                <li><a href="/documentation/language-reference/expressions/case" class="">&nbsp;&nbsp;&nbsp;&nbsp;Case</a></li>
+              
+                
+                
+
+                
+
+                <li><a href="/documentation/language-reference/expressions/class-ext" class="">&nbsp;&nbsp;&nbsp;&nbsp;Class extensions</a></li>
+              
+                
+                
+
+                
+
+                <li><a href="/documentation/language-reference/expressions/box" class="">&nbsp;&nbsp;&nbsp;&nbsp;Box</a></li>
+              
+            
+          
+            
+            
+
+            
+
+            <li><a href="/documentation/language-reference/prelude" class="">Prelude</a></li>
+
+            
+            
+            
+          
+            
+            
+
+            
+
+            <li><a href="/documentation/language-reference/term-checker" class="">Termination checker</a></li>
+
+            
+            
+            
+          
+        </ul>
+        
+      </li>
+    
+      <li>
+        
+          
+          
+
+          <a href="/documentation/plugin-manual"><span class="nav__sub-title">Plugin reference</span></a>
+        
+
+        
+        <ul>
+          
+            
+            
+
+            
+
+            <li><a href="/documentation/plugin-manual/editor-features" class="">Editor features</a></li>
+
+            
+            
+            
+          
+            
+            
+
+            
+
+            <li><a href="/documentation/plugin-manual/navigating" class="">Navigation</a></li>
+
+            
+            
+            
+          
+            
+            
+
+            
+
+            <li><a href="/documentation/plugin-manual/refactoring" class="">Refactoring</a></li>
+
+            
+            
+            
+          
+        </ul>
+        
+      </li>
+    
+      <li>
+        
+          
+          
+
+          <a href="/documentation#papers"><span class="nav__sub-title">Papers</span></a>
+        
+
+        
+      </li>
+    
+  </ul>
+</nav>
+
+    
+  
+  
+  </div>
+
+
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Variance">
+    
+    
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title" itemprop="headline">Variance
+</h1>
+          
+        </header>
+      
+
+      <section class="page__content" itemprop="text">
+        
+          <aside class="sidebar__right sticky">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Variance</h4></header>
+              <ul class="toc__menu"><li><a href="#syntax">Syntax</a></li><li><a href="#covariant-positions">Covariant positions</a></li><li><a href="#lambdas-and-comparison">Lambdas and comparison</a></li><li><a href="#pattern-matching">Pattern matching</a></li><li><a href="#data-types-with-covariant-parameters">Data types with covariant parameters</a></li><li><a href="#groupoidal-level-proofs">Groupoidal level proofs</a></li></ul>
+            </nav>
+          </aside>
+        
+        <p>Every binder in Arend has a <em>variance</em>: it is either <em>invariant</em> or <em>covariant</em>.
+Binders are invariant by default.
+Covariant binders are used to work with <a href="universes#categories">categories</a>:
+a function that is covariant in a parameter maps directed paths (morphisms) between its arguments to directed paths
+between the results (see <a href="../prelude#directed-interval-and-directed-paths">directed paths</a>).
+An invariant parameter can only be used invariantly, that is, the function respects only (undirected) paths.</p>
+
+<p>For example, the following function is covariant in <span class="inl-highlight">x</span>, so it can be applied to the components of
+a directed path <span class="inl-highlight">p <span class="o">:</span> x ~&gt; y</span>:</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\func</span> pair {C <span class="o">:⁺</span> <span class="kt">\Cat</span>} (x <span class="o">:⁺</span> C) <span class="o">:</span> <span class="k">\Sigma⁺</span> C C <span class="o">=&gt;</span> (x<span class="o">,</span> x)
+
+<span class="k">\func</span> pair-map {C <span class="o">:⁺</span> <span class="kt">\Cat</span>} {x y <span class="o">:⁺</span> C} (p <span class="o">:⁺</span> x ~&gt; y) <span class="o">:</span> pair x ~&gt; pair y
+  <span class="o">=&gt;</span> dpath (<span class="k">\lam</span> i <span class="o">=&gt;</span> pair (p i))</code></pre></div></div>
+
+<h2 id="syntax">Syntax</h2>
+
+<p>Covariant binders are marked with the symbol <code class="language-plaintext highlighter-rouge">⁺</code>.
+Each of the following tokens also has an ASCII spelling:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Unicode</th>
+      <th>ASCII</th>
+      <th>Meaning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="inl-highlight">(x <span class="o">:⁺</span> A)</span></td>
+      <td><span class="inl-highlight">(x <span class="o">:</span><span class="o">+</span> A)</span></td>
+      <td>a covariant parameter</td>
+    </tr>
+    <tr>
+      <td><span class="inl-highlight">A <span class="o">-&gt;⁺</span> B</span></td>
+      <td><span class="inl-highlight">A <span class="o">-&gt;</span><span class="o">+</span> B</span></td>
+      <td>a function type covariant in its argument</td>
+    </tr>
+    <tr>
+      <td><span class="inl-highlight"><span class="k">\Pi</span> (x <span class="o">:</span> A) <span class="o">-&gt;⁺</span> B</span></td>
+      <td><span class="inl-highlight"><span class="k">\Pi</span> (x <span class="o">:</span> A) <span class="o">-&gt;</span><span class="o">+</span> B</span></td>
+      <td>all parameters of the telescope are covariant</td>
+    </tr>
+    <tr>
+      <td><span class="inl-highlight"><span class="k">\lam</span> x <span class="o">=&gt;⁺</span> e</span></td>
+      <td><span class="inl-highlight"><span class="k">\lam</span> x <span class="o">=&gt;</span><span class="o">+</span> e</span></td>
+      <td>all parameters of the lambda are covariant</td>
+    </tr>
+    <tr>
+      <td><span class="inl-highlight"><span class="k">\let</span> x <span class="o">=&gt;⁺</span> e <span class="k">\in</span> e&#39;</span></td>
+      <td><span class="inl-highlight"><span class="k">\let</span> x <span class="o">=&gt;</span><span class="o">+</span> e <span class="k">\in</span> e&#39;</span></td>
+      <td>a covariant <a href="let#covariant-clauses">let</a> clause</td>
+    </tr>
+    <tr>
+      <td><span class="inl-highlight"><span class="k">\Sigma⁺</span> (x <span class="o">:</span> A) (y <span class="o">:</span> B)</span></td>
+      <td><span class="inl-highlight"><span class="k">\Sigma+</span> (x <span class="o">:</span> A) (y <span class="o">:</span> B)</span></td>
+      <td>all components are covariant</td>
+    </tr>
+    <tr>
+      <td><span class="inl-highlight"><span class="k">\case</span> e <span class="o">:⁺</span> T <span class="k">\with</span> ...</span></td>
+      <td><span class="inl-highlight"><span class="k">\case</span> e <span class="o">:</span><span class="o">+</span> T <span class="k">\with</span> ...</span></td>
+      <td>a covariant <a href="case#covariant-case-arguments">case</a> argument</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Goals and other messages of the typechecker always print the Unicode forms.</p>
+
+<p>Covariant parameters are allowed in the following places:</p>
+
+<ul>
+  <li>Parameters of functions (<span class="inl-highlight"><span class="k">\func</span></span>, <span class="inl-highlight"><span class="k">\sfunc</span></span>, <span class="inl-highlight"><span class="k">\lemma</span></span>, <span class="inl-highlight"><span class="k">\axiom</span></span>, <span class="inl-highlight"><span class="k">\type</span></span>, <span class="inl-highlight"><span class="k">\cons</span></span>),
+data types, and constructors.
+Elsewhere (for example, in a <span class="inl-highlight"><span class="k">\meta</span></span>), the typechecker reports “Covariant parameters are not allowed here”.</li>
+  <li>Parameters of <span class="inl-highlight"><span class="k">\Pi</span></span>-types and lambdas.</li>
+  <li>Parameters of fields of records and classes, such as <span class="inl-highlight"><span class="k">\class</span> C <span class="o">|</span> f (n <span class="o">:⁺</span> Nat) <span class="o">:</span> Nat</span>.
+Fields themselves are always invariant.</li>
+</ul>
+
+<p>Components of a <span class="inl-highlight"><span class="k">\Sigma</span></span>-type all have the same variance:
+a component cannot be annotated individually, and you should write <span class="inl-highlight"><span class="k">\Sigma⁺</span></span> instead.</p>
+
+<h2 id="covariant-positions">Covariant positions</h2>
+
+<p>A covariant variable can be used only in <em>covariant positions</em>.
+The typechecker keeps track of the covariant variables that are currently available.
+Invariant variables are always available.
+The following subterms are checked in an invariant position, in which covariant variables of the context are not available
+(but covariant variables bound inside the subterm are):</p>
+
+<ul>
+  <li>types of invariant parameters of a definition;</li>
+  <li>domains of <span class="inl-highlight"><span class="k">\Pi</span></span>-types and types of lambda parameters, even if the parameter is covariant;
+the only exception is a <span class="inl-highlight"><span class="k">\Pi</span></span>-type that is the type of a parameter of a definition:
+domains of its covariant parameters may refer to covariant variables;</li>
+  <li>components of an invariant <span class="inl-highlight"><span class="k">\Sigma</span></span>-type and of tuples of this type;</li>
+  <li>arguments for invariant parameters of functions, constructors, data types, fields, and variables of <span class="inl-highlight"><span class="k">\Pi</span></span>-types;</li>
+  <li>implementations of fields in <span class="inl-highlight"><span class="k">\new</span></span> expressions, class extensions, and <span class="inl-highlight"><span class="k">\cowith</span></span> definitions;</li>
+  <li><span class="inl-highlight"><span class="k">\let</span></span> and <span class="inl-highlight"><span class="k">\have</span></span> clauses written with <span class="inl-highlight"><span class="o">=&gt;</span></span> rather than <span class="inl-highlight"><span class="o">=&gt;⁺</span></span>;</li>
+  <li><span class="inl-highlight"><span class="k">\case</span></span> arguments that are not marked with <span class="inl-highlight"><span class="o">:⁺</span></span> or <span class="inl-highlight"><span class="k">\elim</span></span>.</li>
+</ul>
+
+<p>Codomains of <span class="inl-highlight"><span class="k">\Pi</span></span>-types, components of <span class="inl-highlight"><span class="k">\Sigma⁺</span></span>-types, types of covariant parameters,
+and result types of definitions are covariant positions.
+If a covariant variable occurs in an invariant position, the typechecker reports “Covariant variable ‘x’ is used in an invariant position”.
+For example:</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\data</span> D (n <span class="o">:⁺</span> Nat)
+
+<span class="k">\func</span> ok (n <span class="o">:⁺</span> Nat) <span class="o">:</span> <span class="kt">\Type</span> <span class="o">=&gt;</span> D n
+
+<span class="k">\data</span> E (n <span class="o">:</span> Nat)
+
+<span class="k">\func</span> error (n <span class="o">:⁺</span> Nat) <span class="o">:</span> <span class="kt">\Type</span> <span class="o">=&gt;</span> E n <span class="c">-- n is passed to an invariant parameter</span>
+
+<span class="k">\func</span> ok2 {C <span class="o">:</span> <span class="kt">\Cat</span>} {a <span class="o">:</span> C} (x <span class="o">:⁺</span> C) (p <span class="o">:⁺</span> a ~&gt; x) <span class="o">=&gt;</span> p
+<span class="k">\func</span> error2 {C <span class="o">:</span> <span class="kt">\Cat</span>} {a <span class="o">:</span> C} (x <span class="o">:⁺</span> C) (p <span class="o">:</span> a ~&gt; x) <span class="o">=&gt;</span> p <span class="c">-- the type of an invariant parameter refers to x</span></code></pre></div></div>
+
+<p>Implicit arguments for invariant parameters cannot be inferred from covariant variables.</p>
+
+<p>Covariant variables cannot be used contravariantly.
+For example, if <span class="inl-highlight">C</span> is a covariant parameter, then <span class="inl-highlight">(f <span class="o">:⁺</span> (C <span class="o">-&gt;⁺</span> Nat) <span class="o">-&gt;⁺</span> D)</span> is not a valid parameter
+since <span class="inl-highlight">C</span> occurs in the domain of the domain of a <span class="inl-highlight"><span class="k">\Pi</span></span>-type.
+Similarly, <span class="inl-highlight">(f <span class="o">:⁺</span> C <span class="o">-&gt;</span> D <span class="o">-&gt;⁺</span> C)</span> is not valid since the domain of an invariant parameter refers to <span class="inl-highlight">C</span>.
+If an expression would produce a <span class="inl-highlight"><span class="k">\Pi</span></span>-type whose domain depends on covariant parameters (for example, a partial application),
+the typechecker reports “The domain of a \Pi-type depends on covariant parameters”.</p>
+
+<h2 id="lambdas-and-comparison">Lambdas and comparison</h2>
+
+<p>A lambda takes the variance of its parameters from the expected type:
+a parameter without a type or with a type specified with <span class="inl-highlight"><span class="o">:</span></span> becomes covariant if the corresponding parameter of
+the expected <span class="inl-highlight"><span class="k">\Pi</span></span>-type is covariant.
+A covariant lambda parameter cannot be checked against an invariant parameter (“Expected an invariant parameter”).</p>
+
+<p>Two <span class="inl-highlight"><span class="k">\Pi</span></span>- or <span class="inl-highlight"><span class="k">\Sigma</span></span>-types are equal only if their parameters have the same variance.
+In particular, <span class="inl-highlight"><span class="k">\Pi</span> (x <span class="o">:⁺</span> Nat) <span class="o">-&gt;</span> Nat</span> and <span class="inl-highlight">Nat <span class="o">-&gt;</span> Nat</span> are different types.
+A partial application of a definition is eta-expanded with the variance of the expected type, so if
+<span class="inl-highlight">f (X <span class="o">:</span> <span class="kt">\Cat</span>) (x <span class="o">:⁺</span> X) <span class="o">:</span> Nat</span>, then <span class="inl-highlight">f X</span> can be used both as an element of
+<span class="inl-highlight">X <span class="o">-&gt;⁺</span> Nat</span> and of <span class="inl-highlight">X <span class="o">-&gt;</span> Nat</span>.</p>
+
+<h2 id="pattern-matching">Pattern matching</h2>
+
+<p>When a covariant parameter is matched with a constructor pattern, the variables of the pattern are covariant if the corresponding
+parameters of the constructor are covariant; otherwise, they are invariant.
+If a parameter is invariant, all variables in its patterns are invariant.</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\data</span> D <span class="o">|</span> con (n <span class="o">:⁺</span> Nat)
+
+<span class="k">\func</span> f (d <span class="o">:⁺</span> D) <span class="o">:</span> D
+  <span class="o">|</span> con n <span class="o">=&gt;</span> con n
+
+<span class="k">\func</span> g (d <span class="o">:⁺</span> D) <span class="o">:</span> Nat
+  <span class="o">|</span> con (suc n) <span class="o">=&gt;</span> n <span class="c">-- n is invariant since the parameter of suc is invariant</span>
+  <span class="o">|</span> con <span class="n">0</span> <span class="o">=&gt;</span> <span class="n">0</span></code></pre></div></div>
+
+<p>There are several restrictions on pattern matching on covariant parameters:</p>
+
+<ul>
+  <li>A covariant parameter can be matched with a tuple pattern only if its type is a <span class="inl-highlight"><span class="k">\Sigma⁺</span></span>-type.
+Pattern matching on invariant <span class="inl-highlight"><span class="k">\Sigma</span></span>-types and records is not allowed for covariant parameters.</li>
+  <li>Pattern matching on the <a href="../prelude#directed-interval-and-directed-paths">directed interval</a> <span class="inl-highlight">DI</span> is allowed only for invariant parameters.</li>
+  <li>Pattern matching is not allowed on a covariant parameter if other parameters depend on it
+(“Covariant pattern matching on ‘D’ is not allowed since other parameters depend on the matched variable”).
+Such a parameter can be matched with a <span class="inl-highlight"><span class="k">\case</span></span> expression without <span class="inl-highlight"><span class="k">\elim</span></span>.</li>
+  <li>If a data type lives in <span class="inl-highlight"><span class="kt">\Cat</span></span> (for example, it is a <a href="../definitions/hits#directed-higher-inductive-types">directed higher inductive type</a>)
+or has a covariant constructor parameter of a type in <span class="inl-highlight"><span class="kt">\Cat</span></span>, then an invariant parameter of this type can be matched only if
+the result type of the function is a proposition.</li>
+</ul>
+
+<h2 id="data-types-with-covariant-parameters">Data types with covariant parameters</h2>
+
+<p>A data type with covariant parameters cannot have conditions or be truncated, and <span class="inl-highlight"><span class="k">\use</span> <span class="k">\level</span></span> cannot be applied to it.
+Pattern matching in parameters of a data type is allowed only for invariant parameters.</p>
+
+<h2 id="groupoidal-level-proofs">Groupoidal level proofs</h2>
+
+<p>Functions defined with <span class="inl-highlight"><span class="k">\lemma</span></span>, <span class="inl-highlight"><span class="k">\sfunc</span></span>, and <span class="inl-highlight"><span class="k">\axiom</span></span> can be equipped with a proof that
+their result type is a groupoid (that is, every directed path in it is a path) over its covariant parameters:</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\lemma</span> f (x <span class="o">:⁺</span> A) <span class="o">:</span> B x <span class="k">\level⁺</span> p <span class="o">=&gt;</span> ...</code></pre></div></div>
+
+<p>The ASCII spelling of <span class="inl-highlight"><span class="k">\level⁺</span></span> is <span class="inl-highlight"><span class="k">\level+</span></span>.
+If <span class="inl-highlight">A</span> is the type of the covariant parameters (the <span class="inl-highlight"><span class="k">\Sigma⁺</span></span>-type of their types if there are several),
+then <span class="inl-highlight">p</span> must have the following type:</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\Pi</span> (h <span class="o">:</span> DI <span class="o">-&gt;⁺</span> A) (tl <span class="o">:</span> B (h dleft)) (tr <span class="o">:</span> B (h dright)) <span class="o">-&gt;</span> <span class="k">\Sigma</span> (t <span class="o">:</span> DPath (<span class="k">\lam</span> i <span class="o">=&gt;</span> B (h i)) tl tr) (<span class="k">\Pi</span> (t&#39; <span class="o">:</span> DPath (<span class="k">\lam</span> i <span class="o">=&gt;</span> B (h i)) tl tr) <span class="o">-&gt;</span> t <span class="o">=</span> t&#39;)</code></pre></div></div>
+
+<p>In this case, the body of the function is checked as if the covariant parameters were invariant.
+For example, the following lemma typechecks only because of the <span class="inl-highlight"><span class="k">\level⁺</span></span> annotation:</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\data</span> Empty
+
+<span class="k">\func</span> g (e <span class="o">:</span> Empty) <span class="o">:</span> Nat <span class="o">=&gt;</span> <span class="n">0</span>
+
+<span class="k">\lemma</span> f (x <span class="o">:⁺</span> Empty) <span class="o">:</span> Nat <span class="k">\level⁺</span> (<span class="k">\lam</span> h tl tr <span class="o">=&gt;</span> <span class="k">\case</span> h dleft) <span class="o">=&gt;</span> g x</code></pre></div></div>
+
+<p><span class="inl-highlight"><span class="k">\level⁺</span></span> is not allowed for fields of classes.</p>
+
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+  
+
+  
+
+
+        
+      </footer>
+
+      
+
+      
+
+
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+</div>
+
+
+
+<div id="footer" class="page__footer">
+    <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        
+
+
+<div class="page__footer-follow">
+  <ul class="social-icons">
+    
+
+    
+      
+        
+          <li><a href="https://github.com/arend-lang/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+        
+      
+        
+          <li><a href="https://twitter.com/ArendLang" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-twitter" aria-hidden="true"></i> Twitter</a></li>
+        
+      
+    
+
+    
+      <li><a href="/feed.xml"><i class="fas fa-fw fa-square-rss" aria-hidden="true"></i> Feed</a></li>
+    
+  </ul>
+</div>
+
+
+<div class="page__footer-copyright">&copy; 2026 <a href="https://arend-lang.github.io">Arend Theorem Prover</a>. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+    </footer>
+</div>
+
+
+
+  <script src="/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>

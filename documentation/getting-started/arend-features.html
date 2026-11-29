@@ -754,8 +754,7 @@ For example, we can prove that <span class="inl-highlight">Nat</span> is an inst
 <div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\instance</span> NatMonoid <span class="o">:</span> Monoid Nat
   <span class="o">|</span> ide <span class="o">=&gt;</span> <span class="n">1</span>
   <span class="o">|</span> <span class="o">*</span> <span class="o">=&gt;</span> Nat.<span class="o">*</span>
-  <span class="o">|</span> ide-left x <span class="o">=&gt;</span> <span class="g">{?}</span> <span class="c">-- the proofs are omitted
-</span>
+  <span class="o">|</span> ide-left x <span class="o">=&gt;</span> <span class="g">{?}</span> <span class="c">-- the proofs are omitted</span>
   <span class="o">|</span> ide-right x <span class="o">=&gt;</span> <span class="g">{?}</span>
   <span class="o">|</span> <span class="o">*</span>-assoc x y z <span class="o">=&gt;</span> <span class="g">{?}</span>
 
@@ -824,7 +823,7 @@ They can also be used to implement various decision procedures for proof automat
 
 <p>The analogous feature is <code class="language-plaintext highlighter-rouge">macro</code> in Agda, elaboration reflection in Idris, and <code class="language-plaintext highlighter-rouge">Ltac</code> in Coq.</p>
 
-<p>To do this, you will need <a href="https://github.com/JetBrains/Arend/releases/latest/download/Arend-api.jar">Arend API</a> (you can also download its <a href="https://github.com/JetBrains/Arend/releases/latest/download/Arend-api-sources.jar">sources</a>).</p>
+<p>To do this, you will need <a href="https://github.com/arend-lang/Arend/releases/latest/download/Arend-api.jar">Arend API</a> (you can also download its <a href="https://github.com/arend-lang/Arend/releases/latest/download/Arend-api-sources.jar">sources</a>).</p>
 
 <h1 id="scoping">Scoping</h1>
 <p>Arend files can depend on other Arend files, and Arend also allows circular dependencies within a single Arend library (aka Intellij IDEA module of type “Arend”). 
@@ -892,7 +891,7 @@ The termination checker algorithm implemented in Arend largely follows the one o
     
       
         
-          <li><a href="https://github.com/JetBrains/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+          <li><a href="https://github.com/arend-lang/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
         
       
         

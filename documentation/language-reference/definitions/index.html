@@ -651,24 +651,15 @@ This means that its defcalls are parsed as infix notations even without <code cl
 An infix operator is defined by specifying one of keywords <span class="inl-highlight"><span class="k">\infixl</span></span>, <span class="inl-highlight"><span class="k">\infixr</span></span>, <span class="inl-highlight"><span class="k">\infix</span></span> before the name of operator.
 These keywords have the same syntax and semantics as keywords <span class="inl-highlight"><span class="k">\fixl</span></span>, <span class="inl-highlight"><span class="k">\fixr</span></span>, and <span class="inl-highlight"><span class="k">\fix</span></span>, which are described above.</p>
 
-<p>An infix operator cannot be applied in the prefix form.
-For example, if the function <span class="inl-highlight"><span class="o">+</span></span> is defined as <span class="inl-highlight"><span class="k">\infixl</span> <span class="n">6</span> <span class="o">+</span></span>, then <span class="inl-highlight"><span class="o">+</span> <span class="n">1</span> <span class="n">2</span></span> is <em>not</em> the application
-of <span class="inl-highlight"><span class="o">+</span></span> to <span class="inl-highlight"><span class="n">1</span></span> and <span class="inl-highlight"><span class="n">2</span></span>.
-An infix operator applied to a single argument is a right section instead (see below), so all the arguments that follow the operator
-are taken as one argument expression: <span class="inl-highlight"><span class="o">+</span> <span class="n">1</span> <span class="n">2</span></span> is parsed as the right section of <span class="inl-highlight"><span class="o">+</span></span> applied to <span class="inl-highlight"><span class="n">1</span> <span class="n">2</span></span>,
-which is an error since <span class="inl-highlight"><span class="n">1</span></span> is not a function.
-To use an infix operator as an ordinary definition, enclose its name in parentheses:
-<span class="inl-highlight">(<span class="o">+</span>) <span class="n">1</span> <span class="n">2</span></span> is equivalent to <span class="inl-highlight"><span class="n">1</span> <span class="o">+</span> <span class="n">2</span></span>.</p>
+<p>To use an infix operator in the prefix form, enclose it in parentheses:
+if the function <span class="inl-highlight"><span class="o">+</span></span> is defined as <span class="inl-highlight"><span class="k">\infixl</span> <span class="n">6</span> <span class="o">+</span></span>, then <span class="inl-highlight">(<span class="o">+</span>) <span class="n">1</span> <span class="n">2</span></span> is equivalent to <span class="inl-highlight"><span class="n">1</span> <span class="o">+</span> <span class="n">2</span></span>.</p>
 
 <p>If <span class="inl-highlight">f</span> is an infix operator or an operator surrounded with <code class="language-plaintext highlighter-rouge">` `</code>, then it is allowed to write <span class="inl-highlight">e f</span>,
-which applies <span class="inl-highlight">f</span> to <span class="inl-highlight">e</span> as its first argument.
-If <span class="inl-highlight">f</span> expects a single argument, this is equivalent to <span class="inl-highlight">f e</span>;
-if <span class="inl-highlight">f</span> is a binary operator, the result is a left section as described below.</p>
-
-<p>Thus, it is possible to use a left section of an operator, that is <span class="inl-highlight">x <span class="o">+</span></span> is equivalent to <span class="inl-highlight"><span class="k">\lam</span> y <span class="o">=&gt;</span> x <span class="o">+</span> y</span>.
-Right sections can be written in two ways.
-Either a postfix notation is applied to an argument from the right, as in <span class="inl-highlight"><span class="o">`+</span> y</span>, or the operator itself is applied
-to a single argument, as in <span class="inl-highlight"><span class="o">+</span> y</span>; both expressions are equivalent to <span class="inl-highlight"><span class="k">\lam</span> x <span class="o">=&gt;</span> x <span class="o">+</span> y</span>.</p>
+which is the <em>left section</em> of <span class="inl-highlight">f</span>, that is, it is equivalent to <span class="inl-highlight"><span class="k">\lam</span> y <span class="o">=&gt;</span> e f y</span>.
+An expression that begins with an infix operator is its <em>right section</em>:
+<span class="inl-highlight"><span class="o">+</span> e</span> is equivalent to <span class="inl-highlight"><span class="k">\lam</span> x <span class="o">=&gt;</span> x <span class="o">+</span> e</span>, where <span class="inl-highlight">e</span> is the rest of the expression.
+For example, the function that adds <span class="inl-highlight"><span class="n">1</span></span> to its argument can be written either as <span class="inl-highlight">(<span class="n">1</span> <span class="o">+</span>)</span> or as <span class="inl-highlight">(<span class="o">+</span> <span class="n">1</span>)</span>.
+Note that an expression such as <span class="inl-highlight"><span class="o">+</span> <span class="n">1</span> <span class="n">2</span></span> is the right section <span class="inl-highlight"><span class="k">\lam</span> x <span class="o">=&gt;</span> x <span class="o">+</span> <span class="n">1</span> <span class="n">2</span></span> rather than the prefix application of <span class="inl-highlight"><span class="o">+</span></span>.</p>
 
 <h2 id="aliases">Aliases</h2>
 
@@ -726,7 +717,7 @@ Aliases can also contain unicode symbols between <code class="language-plaintext
     
       
         
-          <li><a href="https://github.com/JetBrains/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+          <li><a href="https://github.com/arend-lang/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
         
       
         

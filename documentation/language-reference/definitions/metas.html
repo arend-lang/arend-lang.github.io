@@ -604,12 +604,43 @@
 
       <section class="page__content" itemprop="text">
         
+          <aside class="sidebar__right sticky">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Meta definitions</h4></header>
+              <ul class="toc__menu"><li><a href="#attributes">Attributes</a></li></ul>
+            </nav>
+          </aside>
+        
         <p>Meta definitions are usually defined externally in Java code, but it is also possible to describe simple metas directly in Arend code.
 The general syntax of such a meta looks like this:</p>
 <div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\meta</span> f x_1 ... x_n <span class="o">=&gt;</span> e</code></pre></div></div>
 <p>where <span class="inl-highlight">f</span> is a name, <span class="inl-highlight">x_1<span class="o">,</span> ... x_n</span> are names of parameters, and <span class="inl-highlight">e</span> is an expression.
 This expression is typechecked only when the meta is invoked.
 It expects <span class="inl-highlight">n</span> arguments and <span class="inl-highlight">f e_1 ... e_n</span> is replaced with <span class="inl-highlight">e[e_1/x_1<span class="o">,</span> ... e_n/x_n]</span> and this expression is typechecked instead of the original application.</p>
+
+<h1 id="attributes">Attributes</h1>
+
+<p>A definition can be marked with <em>attributes</em>, which are references to other definitions.
+Attributes are specified with the keyword <span class="inl-highlight"><span class="k">\attr</span></span> followed by one or more names.
+They are written before the definition (after the access modifier and before <span class="inl-highlight"><span class="k">\use</span></span>):</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\attr</span> positivity
+<span class="k">\lemma</span> root&gt;=0 {n <span class="o">:</span> Nat} {x <span class="o">:</span> Real} <span class="o">:</span> <span class="n">0</span> &lt;= root n x
+  ...
+
+<span class="k">\private</span> <span class="k">\attr</span> positivity gcongr <span class="k">\lemma</span> foo ...</code></pre></div></div>
+
+<p>Attributes are used to give definitions to metas.
+For example, the metas <span class="inl-highlight">positivity</span> and <span class="inl-highlight">gcongr</span> from <span class="inl-highlight">Algebra.Meta</span> use lemmas marked with the corresponding attributes.
+A meta written in Java can get the list of definitions marked with a given attribute using the method <span class="inl-highlight">getAttributedDefinitions</span> of
+<span class="inl-highlight">ExpressionTypechecker</span>.
+It can also check marked definitions by implementing <span class="inl-highlight">AttributeChecker</span>.</p>
+
+<p>Attributed definitions are visible to a definition in the same way as <a href="classes#instances">instances</a>:
+these are definitions marked earlier in the same module (including definitions in <span class="inl-highlight"><span class="k">\where</span></span> blocks and private definitions)
+and definitions marked in directly imported modules.
+A definition that refers to an attribute (directly or through a meta) depends on the attributed definitions visible to it,
+so they are typechecked before it.</p>
 
         
       </section>
@@ -659,7 +690,7 @@ It expects <span class="inl-highlight">n</span> arguments and <span class="inl-h
     
       
         
-          <li><a href="https://github.com/JetBrains/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+          <li><a href="https://github.com/arend-lang/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
         
       
         

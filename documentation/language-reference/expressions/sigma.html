@@ -446,6 +446,13 @@
 
                 
 
+                <li><a href="/documentation/language-reference/expressions/variance" class="">&nbsp;&nbsp;&nbsp;&nbsp;Variance</a></li>
+              
+                
+                
+
+                
+
                 <li><a href="/documentation/language-reference/expressions/let" class="">&nbsp;&nbsp;&nbsp;&nbsp;Let</a></li>
               
                 
@@ -611,6 +618,10 @@ type <span class="inl-highlight">A_i[p.<span class="n">1</span>/x_1<span class="
 Properties work just like <a href="../definitions/records#properties">record properties</a>.
 That is, the type of a property must live in <span class="inl-highlight"><span class="kt">\Prop</span></span> and <span class="inl-highlight">(a_1<span class="o">,</span> ... a_n).i</span> does not evaluate if the i-th field is a property.</p>
 
+<p>A Sigma type <span class="inl-highlight"><span class="k">\Sigma⁺</span> p_1 ... p_n</span> (or <span class="inl-highlight"><span class="k">\Sigma+</span> p_1 ... p_n</span>) has <a href="variance">covariant</a> components.
+Unlike components of ordinary Sigma types, its components can refer to covariant variables of the context,
+and it lives in a universe of <a href="universes#categories">categories</a> if one of its components does.</p>
+
         
       </section>
 
@@ -659,7 +670,7 @@ That is, the type of a property must live in <span class="inl-highlight"><span c
     
       
         
-          <li><a href="https://github.com/JetBrains/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+          <li><a href="https://github.com/arend-lang/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
         
       
         

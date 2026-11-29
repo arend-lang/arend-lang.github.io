@@ -100,4 +100,10 @@ var store = [{
         "tags": [],
         "url": "/2026/08/10/Arend-paper.html",
         "teaser": null
+      },{
+        "title": "Arend 1.13.0 released",
+        "excerpt":"This release adds directed type theory to the language: covariant binders, the directed interval and directed paths, directed higher inductive types, and a hierarchy of \\Cat universes. arend-lib develops ∞-category theory on top of it. The console application gains a daemon and a lint option, metas gain attributes, and arend-lib...","categories": [],
+        "tags": [],
+        "url": "/2026/11/28/Arend-1.13.0-released.html",
+        "teaser": null
       }]

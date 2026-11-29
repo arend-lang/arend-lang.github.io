@@ -692,8 +692,7 @@ but it will be treated as a type in a lower universe in situations described in 
 
 <p>For example, we can prove that <span class="inl-highlight">isProp</span> is itself a proposition and then define lemmas which prove that some type is a proposition:</p>
 <div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\func</span> isProp (A <span class="o">:</span> <span class="kt">\Type</span>) <span class="o">=&gt;</span> <span class="k">\Pi</span> (a a&#39; <span class="o">:</span> A) <span class="o">-&gt;</span> a <span class="o">=</span> a&#39;
-  <span class="k">\where</span> <span class="k">\use</span> <span class="k">\level</span> proof (A <span class="o">:</span> <span class="kt">\Type</span>) <span class="o">:</span> isProp (isProp A) <span class="o">=&gt;</span> <span class="g">{?}</span> <span class="c">-- the proof is omitted
-</span>
+  <span class="k">\where</span> <span class="k">\use</span> <span class="k">\level</span> proof (A <span class="o">:</span> <span class="kt">\Type</span>) <span class="o">:</span> isProp (isProp A) <span class="o">=&gt;</span> <span class="g">{?}</span> <span class="c">-- the proof is omitted</span>
 
 <span class="k">\lemma</span> lem <span class="o">:</span> isProp (<span class="k">\Sigma</span> (n <span class="o">:</span> Nat) (n <span class="o">=</span> <span class="n">0</span>)) <span class="o">=&gt;</span> <span class="g">{?}</span></code></pre></div></div>
 
@@ -754,7 +753,7 @@ or the pattern matching should be a part of either <a href="functions#sfunc">\sf
     
       
         
-          <li><a href="https://github.com/JetBrains/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+          <li><a href="https://github.com/arend-lang/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
         
       
         

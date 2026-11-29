@@ -616,16 +616,13 @@ The preceding <code class="language-plaintext highlighter-rouge">and_pattern</co
 Importantly, the result of matching these and_pattern entries is insensitive to both the order of patterns and the order of parameters.
 For example, the query <code class="language-plaintext highlighter-rouge">Foo -&gt; Bar</code> will produce the following results:</p>
 
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\func</span> foo (f <span class="o">:</span> Foo) <span class="o">:</span> Bar <span class="c">-- matched
-</span>
-<span class="k">\func</span> bar <span class="o">:</span>    Foo <span class="o">-&gt;</span> Bar <span class="c">-- matched
-</span>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\func</span> foo (f <span class="o">:</span> Foo) <span class="o">:</span> Bar <span class="c">-- matched</span>
+<span class="k">\func</span> bar <span class="o">:</span>    Foo <span class="o">-&gt;</span> Bar <span class="c">-- matched</span>
 <span class="k">\func</span> baz <span class="o">:</span>           Bar <span class="c">-- not matched</span></code></pre></div></div>
 
 <p>Similarly, the query Nat -&gt; Bool -&gt; List Nat will produce the following results:</p>
 
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\func</span> foo (n <span class="o">:</span> Nat)  (b <span class="o">:</span> Bool) <span class="o">:</span> List Nat <span class="c">-- matched
-</span>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\func</span> foo (n <span class="o">:</span> Nat)  (b <span class="o">:</span> Bool) <span class="o">:</span> List Nat <span class="c">-- matched</span>
 <span class="k">\func</span> bar (b <span class="o">:</span> Bool) (n <span class="o">:</span> Nat)  <span class="o">:</span> List Nat <span class="c">-- matched</span></code></pre></div></div>
 
 <p>When an <code class="language-plaintext highlighter-rouge">and_pattern</code> includes multiple <code class="language-plaintext highlighter-rouge">app_patterns</code> separated with <code class="language-plaintext highlighter-rouge">\and</code> keyword, a parameter of a definition is matched with the pattern only if it matches all indicated <code class="language-plaintext highlighter-rouge">app_pattern</code>’s simultaneously. 
@@ -680,7 +677,7 @@ For example, the query <code class="language-plaintext highlighter-rouge">Nat -&
     
       
         
-          <li><a href="https://github.com/JetBrains/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+          <li><a href="https://github.com/arend-lang/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
         
       
         

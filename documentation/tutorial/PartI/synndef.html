@@ -637,8 +637,7 @@ In particular, this means that they are <em>pure</em> and do not interact with t
 <p>The simplest definition of a function must contain the name of a function
 and its body. For example, the zero constant function <code class="language-plaintext highlighter-rouge">f</code> without parameters can be defined as follows:</p>
 
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\func</span> f <span class="o">=&gt;</span> <span class="n">0</span> <span class="c">-- constant function
-</span>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\func</span> f <span class="o">=&gt;</span> <span class="n">0</span> <span class="c">-- constant function</span>
 <span class="c">{- Haskell:
    f = 0
 -}</span></code></pre></div></div>
@@ -646,8 +645,7 @@ and its body. For example, the zero constant function <code class="language-plai
 <p>The body of <span class="inl-highlight">f</span> is just the numeral <span class="inl-highlight"><span class="n">0</span></span> of type <span class="inl-highlight">Nat</span>. The result type 
 <span class="inl-highlight">Nat</span> of <span class="inl-highlight">f</span> in this case is inferred by the typechecker, but it can also be specified explicitly:</p>
 
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\func</span> f&#39; <span class="o">:</span> Nat <span class="o">=&gt;</span> <span class="n">0</span> <span class="c">-- constant with explicit type
-</span>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\func</span> f&#39; <span class="o">:</span> Nat <span class="o">=&gt;</span> <span class="n">0</span> <span class="c">-- constant with explicit type</span>
 <span class="c">{- Haskell:
    f :: Nat
    f = 0
@@ -656,16 +654,13 @@ and its body. For example, the zero constant function <code class="language-plai
 <p>In case a function has parameters, they can be specified together with their types just after the name of the
 function as shown below:</p>
 
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\func</span> id (x <span class="o">:</span> Nat) <span class="o">=&gt;</span> x <span class="c">-- identity function on natural numbers
-</span>
-<span class="k">\func</span> id&#39; (x <span class="o">:</span> Nat) <span class="o">:</span> Nat <span class="o">=&gt;</span> x  <span class="c">-- the same, but with explicit result type
-</span>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\func</span> id (x <span class="o">:</span> Nat) <span class="o">=&gt;</span> x <span class="c">-- identity function on natural numbers</span>
+<span class="k">\func</span> id&#39; (x <span class="o">:</span> Nat) <span class="o">:</span> Nat <span class="o">=&gt;</span> x  <span class="c">-- the same, but with explicit result type</span>
 <span class="c">{- Haskell:
    id :: Nat -&gt; Nat
    id x = x
 -}</span>
-<span class="k">\func</span> foo (x <span class="u">_</span> <span class="o">:</span> Nat) (<span class="u">_</span> <span class="o">:</span> Int) <span class="o">=&gt;</span> x <span class="c">-- simply returning the first argument
-</span>
+<span class="k">\func</span> foo (x <span class="u">_</span> <span class="o">:</span> Nat) (<span class="u">_</span> <span class="o">:</span> Int) <span class="o">=&gt;</span> x <span class="c">-- simply returning the first argument</span>
 <span class="c">{- Haskell:
    foo :: Nat -&gt; Nat -&gt; Int -&gt; Nat
    foo x y z = x
@@ -677,19 +672,16 @@ of its name by using the symbol <code class="language-plaintext highlighter-roug
 
 <p>Note that in contrast to Haskell, types of parameters should always be specified:</p>
 
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">-- \func id&#39;&#39; x =&gt; x -- this definition is not correct!
-</span>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">-- \func id&#39;&#39; x =&gt; x -- this definition is not correct!</span>
 <span class="c">{- Haskell:
    id&#39;&#39; x = x
 -}</span></code></pre></div></div>
 
 <p>Equivalently, parameters of a function can be moved from the signature to the body by means of lambda expressions:</p>
 
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">-- types of parameters cannot be inferred as before
-</span>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">-- types of parameters cannot be inferred as before</span>
 <span class="k">\func</span> foo&#39; <span class="o">=&gt;</span> <span class="k">\lam</span> (x <span class="u">_</span> <span class="o">:</span> Nat) (<span class="u">_</span> <span class="o">:</span> Int) <span class="o">=&gt;</span> x
-<span class="c">-- but types of parameters can be omitted if the result type is specified explicitly
-</span>
+<span class="c">-- but types of parameters can be omitted if the result type is specified explicitly</span>
 <span class="k">\func</span> foo&#39;&#39; <span class="o">:</span> Nat <span class="o">-&gt;</span> Nat <span class="o">-&gt;</span> Int <span class="o">-&gt;</span> Nat <span class="o">=&gt;</span> <span class="k">\lam</span> x <span class="u">_</span> <span class="u">_</span> <span class="o">=&gt;</span> x  
 <span class="c">{- Haskell:
    foo&#39;&#39; :: Nat -&gt; Nat -&gt; Int -&gt; Nat
@@ -709,8 +701,7 @@ of the operator one of the keywords
 <span class="inl-highlight"><span class="k">\infix</span></span>, <span class="inl-highlight"><span class="k">\infixl</span></span> or <span class="inl-highlight"><span class="k">\infixr</span></span> together with a positive integer for priority:</p>
 
 <div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\func</span> <span class="k">\infixl</span> <span class="n">6</span> <span class="o">$</span><span class="o">$</span> (x y <span class="o">:</span> Nat) <span class="o">=&gt;</span> x
-<span class="k">\func</span> test <span class="o">=&gt;</span> <span class="n">3</span> <span class="o">$</span><span class="o">$</span> <span class="n">7</span> <span class="c">-- test returns 3
-</span>
+<span class="k">\func</span> test <span class="o">=&gt;</span> <span class="n">3</span> <span class="o">$</span><span class="o">$</span> <span class="n">7</span> <span class="c">-- test returns 3</span>
 <span class="c">{- Haskell:
    infixl 6 $$
    ($$) x y = x
@@ -731,8 +722,7 @@ of the operator one of the keywords
 <p>Any infix operator can also be used in the prefix form:</p>
 
 <div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\func</span> <span class="k">\infix</span> <span class="n">6</span> %% (x y <span class="o">:</span> Nat) <span class="o">=&gt;</span> x
-<span class="k">\func</span> %%-test <span class="o">=&gt;</span> %% <span class="n">3</span> <span class="n">7</span> <span class="c">-- no need to surround %% with ( )
-</span>
+<span class="k">\func</span> %%-test <span class="o">=&gt;</span> %% <span class="n">3</span> <span class="n">7</span> <span class="c">-- no need to surround %% with ( )</span>
 <span class="c">{- Haskell:
    infix 5 %%
    (%%) x y = x
@@ -777,8 +767,7 @@ For example, the empty type <span class="inl-highlight">Empty</span>, the one-el
 and <span class="inl-highlight">false</span> via the mechanism called <em>pattern matching</em>. For example, functions <span class="inl-highlight">not</span> and
 <span class="inl-highlight">if</span> can be defined as follows:</p>
 
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\func</span> not (x <span class="o">:</span> Bool) <span class="o">:</span> Bool <span class="k">\with</span> <span class="c">-- keyword \with can be omitted
-</span>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\func</span> not (x <span class="o">:</span> Bool) <span class="o">:</span> Bool <span class="k">\with</span> <span class="c">-- keyword \with can be omitted</span>
   <span class="o">|</span> true <span class="o">=&gt;</span> false
   <span class="o">|</span> false <span class="o">=&gt;</span> true
 <span class="c">{- Haskell:
@@ -818,13 +807,11 @@ and of operations <span class="inl-highlight"><span class="o">+</span></span>, <
 
 <div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\data</span> Nat <span class="o">|</span> zero <span class="o">|</span> suc Nat
 
-<span class="c">-- the following functions are equivalent
-</span>
+<span class="c">-- the following functions are equivalent</span>
 <span class="k">\func</span> three <span class="o">=&gt;</span> suc (suc (suc zero))
 <span class="k">\func</span> three&#39; <span class="o">=&gt;</span> <span class="n">3</span>
 
-<span class="c">-- there is no limit on the size of numbers
-</span>
+<span class="c">-- there is no limit on the size of numbers</span>
 <span class="k">\func</span> bigNumber <span class="o">=&gt;</span> <span class="n">1000000000000000000000000</span>
 
 <span class="k">\func</span> <span class="k">\infixl</span> <span class="n">6</span> <span class="o">+</span> (x y <span class="o">:</span> Nat) <span class="o">:</span> Nat <span class="k">\elim</span> y
@@ -836,14 +823,10 @@ and of operations <span class="inl-highlight"><span class="o">+</span></span>, <
    x + Suc y = Suc (x + y)
 -}</span>
 
-<span class="c">-- If n is a variable, then n + 2 evaluates to suc (suc n),
-</span>
-<span class="c">-- but 2 + n does not as it is already in the normal form.
-</span>
-<span class="c">-- This behaviour depends on the definition of +, namely,
-</span>
-<span class="c">-- the argument chosen for pattern matching.
-</span>
+<span class="c">-- If n is a variable, then n + 2 evaluates to suc (suc n),</span>
+<span class="c">-- but 2 + n does not as it is already in the normal form.</span>
+<span class="c">-- This behaviour depends on the definition of +, namely,</span>
+<span class="c">-- the argument chosen for pattern matching.</span>
 
 <span class="k">\func</span> <span class="k">\infixl</span> <span class="n">7</span> <span class="o">*</span> (x y <span class="o">:</span> Nat) <span class="o">:</span> Nat <span class="k">\elim</span> y
   <span class="o">|</span> <span class="n">0</span> <span class="o">=&gt;</span> <span class="n">0</span>
@@ -859,8 +842,7 @@ of natural numbers. The type of binary natural numbers can be defined as follows
 
 <div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\data</span> BinNat
     <span class="o">|</span> zero&#39;
-    <span class="o">|</span> sh+1 BinNat <span class="c">-- x*2+1
-</span>
+    <span class="o">|</span> sh+1 BinNat <span class="c">-- x*2+1</span>
     <span class="o">|</span> sh+2 BinNat <span class="c">-- x*2+2</span></code></pre></div></div>
 
 <p>Efficiency-wise this definition is obviously much better. However, it is much less convenient for proofs by
@@ -994,12 +976,10 @@ will infer that <span class="inl-highlight">m</span> must be <span class="inl-hi
    data List a = Nil | Cons a (List a)
 -}</span>
 
-<span class="c">-- Constructors have implicit parameters for each of the parameters of data type
-</span>
+<span class="c">-- Constructors have implicit parameters for each of the parameters of data type</span>
 <span class="k">\func</span> emptyList <span class="o">=&gt;</span> nil {Nat}
 
-<span class="c">-- Operator &#39;append&#39;
-</span>
+<span class="c">-- Operator &#39;append&#39;</span>
 <span class="k">\func</span> <span class="k">\infixl</span> <span class="n">6</span> <span class="o">+</span><span class="o">+</span> {A <span class="o">:</span> <span class="kt">\Type</span>} (xs ys <span class="o">:</span> List A) <span class="o">:</span> List A <span class="k">\elim</span> xs
   <span class="o">|</span> nil <span class="o">=&gt;</span> ys
   <span class="o">|</span> cons x xs <span class="o">=&gt;</span> cons x (xs <span class="o">+</span><span class="o">+</span> ys)
@@ -1076,12 +1056,10 @@ it has a different namespace:</p>
 
 <p>Arend also has a sister keyword <span class="inl-highlight"><span class="k">\have</span></span>, identical in syntax to <span class="inl-highlight"><span class="k">\let</span></span> but with two differences: a <span class="inl-highlight"><span class="k">\have</span></span>-bound variable does <em>not</em> unfold inside the body, and it is not allowed to occur free in the inferred result type. Both restrictions reflect the same intent: <span class="inl-highlight"><span class="k">\have</span></span> declares “this binding is just a name for a proof — its value should not affect typing of the body.”</p>
 
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">-- This typechecks: \let unfolds x to 0 inside the body.
-</span>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">-- This typechecks: \let unfolds x to 0 inside the body.</span>
 <span class="k">\func</span> letEx <span class="o">=&gt;</span> <span class="k">\let</span> <span class="o">|</span> x <span class="o">=&gt;</span> <span class="n">0</span> <span class="k">\in</span> (idp <span class="o">:</span> x <span class="o">=</span> <span class="n">0</span>)
 
-<span class="c">-- This does NOT typecheck: \have keeps x opaque, so x = 0 is unprovable.
-</span>
+<span class="c">-- This does NOT typecheck: \have keeps x opaque, so x = 0 is unprovable.</span>
 <span class="c">-- \func haveEx =&gt; \have | x =&gt; 0 \in (idp : x = 0)</span></code></pre></div></div>
 
 <p>In practice, <span class="inl-highlight"><span class="k">\have</span></span> is the right choice when destructuring a proof you do not intend to compute with. Beyond this brief introduction, see the section <a href="/documentation/language-reference/expressions/let#have">\have in the Language Reference</a> for details.</p>
@@ -1094,10 +1072,8 @@ it has a different namespace:</p>
     <span class="k">\func</span> h <span class="o">=&gt;</span> <span class="n">25</span>
 }
 
-<span class="c">-- definitions f, g and h are unavailable in the current namespace
-</span>
-<span class="c">-- they should be accessed with the prefix M1.
-</span>
+<span class="c">-- definitions f, g and h are unavailable in the current namespace</span>
+<span class="c">-- they should be accessed with the prefix M1.</span>
 <span class="k">\func</span> moduleTest <span class="o">=&gt;</span> (M1.f<span class="o">,</span>M1.g<span class="o">,</span>M1.h)</code></pre></div></div>
 
 <p>If a module is opened by the <span class="inl-highlight"><span class="k">\open</span></span> command, then its definitions can be accessed directly without the prefix:</p>
@@ -1115,8 +1091,7 @@ it has a different namespace:</p>
    <span class="k">\open</span> M1(f<span class="o">,</span>g)
    <span class="k">\func</span> t <span class="o">=&gt;</span> f
    <span class="k">\func</span> t&#39; <span class="o">=&gt;</span> g
-   <span class="k">\func</span> t&#39;&#39; <span class="o">=&gt;</span> M1.h <span class="c">-- h is not opened and must be accessed with prefix
-</span>
+   <span class="k">\func</span> t&#39;&#39; <span class="o">=&gt;</span> M1.h <span class="c">-- h is not opened and must be accessed with prefix</span>
 }</code></pre></div></div>
 
 <p>For every definition there is a corresponding module:</p>
@@ -1132,39 +1107,30 @@ it has a different namespace:</p>
    <span class="k">\func</span> t&#39; <span class="o">=&gt;</span> functionModule.f2
    <span class="k">\func</span> t&#39;&#39; <span class="o">=&gt;</span> (f1<span class="o">,</span> f3)
      <span class="k">\where</span> <span class="k">\open</span> functionModule(f1<span class="o">,</span>f3) 
-	<span class="c">-- this \open affects everything in \where-block for t&#39;&#39;as well as t&#39;&#39;
-</span>
+	<span class="c">-- this \open affects everything in \where-block for t&#39;&#39;as well as t&#39;&#39;</span>
 }</code></pre></div></div>
 
 <p>In case there are clashes between names of definitions in different modules, these definitions can be either hidden or renamed:</p>
 
 <div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\module</span> M5 <span class="k">\where</span> {
-    <span class="k">\open</span> M2 <span class="k">\hiding</span> (t&#39;) <span class="c">-- open all definitions except for t&#39;
-</span>
-    <span class="k">\open</span> M3 (t <span class="k">\as</span> M3_t) <span class="c">-- open just t and rename it to M3_t
-</span>
-    <span class="k">\open</span> M4 <span class="k">\using</span> (t <span class="k">\as</span> M4_t) <span class="c">-- open all definitions and rename t to M4_t
-</span>
+    <span class="k">\open</span> M2 <span class="k">\hiding</span> (t&#39;) <span class="c">-- open all definitions except for t&#39;</span>
+    <span class="k">\open</span> M3 (t <span class="k">\as</span> M3_t) <span class="c">-- open just t and rename it to M3_t</span>
+    <span class="k">\open</span> M4 <span class="k">\using</span> (t <span class="k">\as</span> M4_t) <span class="c">-- open all definitions and rename t to M4_t</span>
     <span class="k">\func</span> t&#39;&#39; <span class="o">=&gt;</span> (M3_t<span class="o">,</span> M4_t<span class="o">,</span> t&#39;<span class="o">,</span> t<span class="o">,</span> functionModule<span class="o">,</span> functionModule.f1<span class="o">,</span> functionModule.f2<span class="o">,</span> functionModule.f3)
     <span class="k">\func</span> t&#39;&#39;&#39; <span class="o">=&gt;</span> (t&#39;&#39;<span class="o">,</span> M2.t&#39;&#39;<span class="o">,</span> M4.t&#39;&#39;) 
-	<span class="c">-- t&#39;&#39; in the current module clashes with t&#39;&#39; from M2 and M4,
-</span>
-	<span class="c">-- the latter definitions should be accessed with prefix
-</span>
+	<span class="c">-- t&#39;&#39; in the current module clashes with t&#39;&#39; from M2 and M4,</span>
+	<span class="c">-- the latter definitions should be accessed with prefix</span>
 }</code></pre></div></div>
 
 <p>The command <span class="inl-highlight"><span class="k">\import</span> X</span> makes file X visible in the current file. Moreover, <span class="inl-highlight"><span class="k">\import</span></span> does
 everything that <span class="inl-highlight"><span class="k">\open</span></span> does, all the constructs for <span class="inl-highlight"><span class="k">\open</span></span> are applicable to <span class="inl-highlight"><span class="k">\import</span></span> as well:</p>
 
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">-- The sources directory should contain a file named Test.ard (which contains definitions foobar and foobar2)
-</span>
-<span class="c">-- and a directory named TestDir with files Test.ard and Test2.ard in it.
-</span>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">-- The sources directory should contain a file named Test.ard (which contains definitions foobar and foobar2)</span>
+<span class="c">-- and a directory named TestDir with files Test.ard and Test2.ard in it.</span>
 
 <span class="k">\import</span> Test (foobar <span class="k">\as</span> foobar&#39;<span class="o">,</span> foobar2)
 <span class="k">\import</span> TestDir.Test
-<span class="c">-- if you want to make file visible, but do not want to make \open, you can write the following:
-</span>
+<span class="c">-- if you want to make file visible, but do not want to make \open, you can write the following:</span>
 <span class="k">\import</span> TestDir.Test2()</code></pre></div></div>
 
 <p>In later chapters we will use a number of standard library extensions called <em>metas</em> — surface-syntax shortcuts that expand into ordinary kernel terms. These live in modules <span class="inl-highlight">Meta</span>, <span class="inl-highlight">Paths.Meta</span>, <span class="inl-highlight">Function.Meta</span>, <span class="inl-highlight">Algebra.Meta</span>, <span class="inl-highlight">Logic.Meta</span>; the corresponding <span class="inl-highlight"><span class="k">\import</span></span> lines appear in each chapter where a meta is first used. The dedicated chapter <a href="metas-equality">Standard metas for equality</a> introduces the most common ones.</p>
@@ -1217,7 +1183,7 @@ everything that <span class="inl-highlight"><span class="k">\open</span></span> 
     
       
         
-          <li><a href="https://github.com/JetBrains/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+          <li><a href="https://github.com/arend-lang/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
         
       
         

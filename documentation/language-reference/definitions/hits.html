@@ -607,7 +607,7 @@
           <aside class="sidebar__right sticky">
             <nav class="toc">
               <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Higher Inductive Types</h4></header>
-              <ul class="toc__menu"><li><a href="#conditions">Conditions</a></li><li><a href="#higher-inductive-types">Higher inductive types</a></li><li><a href="#another-syntax-for-hits">Another syntax for HITs</a></li><li><a href="#pattern-matching-on-hits">Pattern matching on HITs</a></li></ul>
+              <ul class="toc__menu"><li><a href="#conditions">Conditions</a></li><li><a href="#higher-inductive-types">Higher inductive types</a></li><li><a href="#another-syntax-for-hits">Another syntax for HITs</a></li><li><a href="#pattern-matching-on-hits">Pattern matching on HITs</a></li><li><a href="#directed-higher-inductive-types">Directed higher inductive types</a><ul><li><a href="#pattern-matching-on-directed-hits">Pattern matching on directed HITs</a></li></ul></li></ul>
             </nav>
           </aside>
         
@@ -651,8 +651,7 @@ Thus, one cannot define the following function:</p>
 <p>A higher inductive type (HIT) is a data type with a constructor that has conditions of the form <span class="inl-highlight"><span class="o">|</span> left <span class="o">=&gt;</span> e</span> and <span class="inl-highlight"><span class="o">|</span> right <span class="o">=&gt;</span> e&#39;</span>.
 Let us give a few examples:</p>
 
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">-- Circle
-</span>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">-- Circle</span>
 <span class="k">\data</span> S1
   <span class="o">|</span> base
   <span class="o">|</span> loop I <span class="k">\with</span> {
@@ -660,8 +659,7 @@ Let us give a few examples:</p>
     <span class="o">|</span> right <span class="o">=&gt;</span> base
   }
 
-<span class="c">-- Suspension
-</span>
+<span class="c">-- Suspension</span>
 <span class="k">\data</span> Susp (A <span class="o">:</span> <span class="kt">\Type</span>)
   <span class="o">|</span> north
   <span class="o">|</span> south
@@ -670,8 +668,7 @@ Let us give a few examples:</p>
     <span class="o">|</span> right <span class="o">=&gt;</span> south
   }
 
-<span class="c">-- Propositional truncation
-</span>
+<span class="c">-- Propositional truncation</span>
 <span class="k">\data</span> Trunc (A <span class="o">:</span> <span class="kt">\Type</span>)
   <span class="o">|</span> inT A
   <span class="o">|</span> truncT (x y <span class="o">:</span> Trunc A) (i <span class="o">:</span> I) <span class="k">\elim</span> i {
@@ -679,8 +676,7 @@ Let us give a few examples:</p>
     <span class="o">|</span> right <span class="o">=&gt;</span> y
   }
 
-<span class="c">-- Set quotient
-</span>
+<span class="c">-- Set quotient</span>
 <span class="k">\data</span> Quotient (A <span class="o">:</span> <span class="kt">\Type</span>) (R <span class="o">:</span> A <span class="o">-&gt;</span> A <span class="o">-&gt;</span> <span class="kt">\Type</span>)
   <span class="o">|</span> inQ A
   <span class="o">|</span> equivQ (x y <span class="o">:</span> A) (R x y) (i <span class="o">:</span> I) <span class="k">\elim</span> i {
@@ -710,27 +706,23 @@ The type of each constructor must be an iterated path type in the data itself.
 The endpoints of these path types specify the conditions.
 The examples above can be rewritten in this syntax as follows:</p>
 
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">-- Circle
-</span>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">-- Circle</span>
 <span class="k">\data</span> S1
   <span class="o">|</span> base
   <span class="o">|</span> loop <span class="o">:</span> base <span class="o">=</span> base
 
-<span class="c">-- Suspension
-</span>
+<span class="c">-- Suspension</span>
 <span class="k">\data</span> Susp (A <span class="o">:</span> <span class="kt">\Type</span>)
   <span class="o">|</span> north
   <span class="o">|</span> south
   <span class="o">|</span> merid A <span class="o">:</span> north <span class="o">=</span> south
 
-<span class="c">-- Propositional truncation
-</span>
+<span class="c">-- Propositional truncation</span>
 <span class="k">\data</span> Trunc (A <span class="o">:</span> <span class="kt">\Type</span>)
   <span class="o">|</span> inT A
   <span class="o">|</span> truncT (x y <span class="o">:</span> Trunc A) <span class="o">:</span> x <span class="o">=</span> y
 
-<span class="c">-- Set quotient
-</span>
+<span class="c">-- Set quotient</span>
 <span class="k">\data</span> Quotient (A <span class="o">:</span> <span class="kt">\Type</span>) (R <span class="o">:</span> A <span class="o">-&gt;</span> A <span class="o">-&gt;</span> <span class="kt">\Type</span>)
   <span class="o">|</span> inQ A
   <span class="o">|</span> equivQ (x y <span class="o">:</span> A) (R x y) <span class="o">:</span> inQ x <span class="o">=</span> inQ y
@@ -753,6 +745,69 @@ Then the typechecker will insert missing variables and apply the right hand side
   <span class="o">|</span> loop i <span class="o">=&gt;</span> (loop <span class="o">*&gt;</span> loop) i</code></pre></div></div>
 
 <p>Here, <span class="inl-highlight"><span class="o">*&gt;</span></span> is the path concatenation function.</p>
+
+<h2 id="directed-higher-inductive-types">Directed higher inductive types</h2>
+
+<p>A data type can also have constructors that generate <a href="../prelude#directed-interval-and-directed-paths">directed paths</a>, that is, morphisms.
+Such data types are called <em>directed higher inductive types</em>.
+Similarly to ordinary HITs, a directed cell can be specified in two ways.
+The first one is a constructor with a covariant parameter of type <span class="inl-highlight">DI</span> together with conditions on its endpoints
+<span class="inl-highlight">dleft</span> and <span class="inl-highlight">dright</span>:</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\data</span> D
+  <span class="o">|</span> con1
+  <span class="o">|</span> con2 (i <span class="o">:⁺</span> DI) <span class="k">\with</span> {
+    <span class="o">|</span> dleft <span class="o">=&gt;</span> con1
+    <span class="o">|</span> dright <span class="o">=&gt;</span> con1
+  }</code></pre></div></div>
+
+<p>The second one is to specify the type of the constructor, which can be an iterated combination of directed paths (<span class="inl-highlight">~&gt;</span>, <span class="inl-highlight">DPath</span>)
+and ordinary paths (<span class="inl-highlight"><span class="o">=</span></span>, <span class="inl-highlight">Path</span>) in the data itself.
+The typechecker adds a covariant parameter of type <span class="inl-highlight">DI</span> for each layer of directed paths and
+a parameter of type <span class="inl-highlight">I</span> for each layer of ordinary paths, and the endpoints of these types become conditions.
+The faces of such cells are attached strictly, that is, the conditions hold definitionally:</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\data</span> D
+  <span class="o">|</span> con1
+  <span class="o">|</span> con2 <span class="o">:</span> con1 ~&gt; con1
+
+<span class="k">\data</span> D2
+  <span class="o">|</span> pt
+  <span class="o">|</span> arr <span class="o">:</span> pt ~&gt; pt
+  <span class="o">|</span> sq <span class="o">:</span> DPath (<span class="k">\lam</span> <span class="u">_</span> <span class="o">=&gt;</span> pt ~&gt; pt) arr arr
+
+<span class="k">\func</span> faceTest (i <span class="o">:</span> DI) <span class="o">:</span> sq dleft i <span class="o">=</span> arr i <span class="o">=&gt;</span> idp</code></pre></div></div>
+
+<p>A data type with a directed cell lives in a universe <span class="inl-highlight"><span class="kt">\Cat</span></span> of <a href="../expressions/universes#categories">categories</a> rather than in <span class="inl-highlight"><span class="kt">\Type</span></span>.
+For example, the nerve of a precategory is defined in arend-lib as follows:</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\data</span> Nerve (C <span class="o">:</span> Precat)
+  <span class="o">|</span> nerveOb (x <span class="o">:</span> C)
+  <span class="o">|</span> nerve-edge {x y <span class="o">:</span> C} (f <span class="o">:</span> Hom x y) <span class="o">:</span> nerveOb x ~&gt; nerveOb y
+  <span class="o">|</span> nerve-comp {x y z <span class="o">:</span> C} (f <span class="o">:</span> Hom x y) (g <span class="o">:</span> Hom y z) <span class="o">:</span> DPath (<span class="k">\lam</span> i <span class="o">=&gt;</span> nerve-edge f i ~&gt; nerve-edge (g ∘ f) i) idd (nerve-edge {C} g)
+  <span class="o">|</span> nerve-id (x <span class="o">:</span> C) <span class="o">:</span> dpath (nerve-edge (C.id {x})) <span class="o">=</span> idd
+  <span class="o">|</span> nerve-trunc {a b <span class="o">:</span> Nerve C} {p q <span class="o">:</span> a ~&gt; b} (e e&#39; <span class="o">:</span> p <span class="o">=</span> q) <span class="o">:</span> e <span class="o">=</span> e&#39;</code></pre></div></div>
+
+<h3 id="pattern-matching-on-directed-hits">Pattern matching on directed HITs</h3>
+
+<p>Functions on directed HITs are defined by pattern matching in the same way as functions on ordinary HITs.
+The clauses must agree with the conditions definitionally, and the interval variables can be omitted, in which case the right hand side
+must be a directed path:</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\func</span> rec {C <span class="o">:⁺</span> <span class="kt">\Cat</span>} (c <span class="o">:⁺</span> C) (p <span class="o">:⁺</span> c ~&gt; c) (d <span class="o">:⁺</span> D) <span class="o">:</span> C <span class="k">\elim</span> d
+  <span class="o">|</span> con1 <span class="o">=&gt;</span> c
+  <span class="o">|</span> con2 <span class="o">=&gt;</span> p <span class="c">-- equivalently, | con2 i =&gt; p i</span></code></pre></div></div>
+
+<p>The matched parameter must be <a href="../expressions/variance">covariant</a> unless the result type is a proposition.
+Recursive calls under directed cells are allowed:</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\data</span> S
+  <span class="o">|</span> base
+  <span class="o">|</span> tr {a <span class="o">:</span> S} (p <span class="o">:</span> a ~&gt; a) <span class="o">:</span> a ~&gt; a
+
+<span class="k">\func</span> rec {B <span class="o">:</span> <span class="kt">\Cat</span>} (b <span class="o">:</span> B) (s <span class="o">:⁺</span> S) <span class="o">:</span> B <span class="k">\elim</span> s
+  <span class="o">|</span> base <span class="o">=&gt;</span> b
+  <span class="o">|</span> tr p <span class="o">=&gt;</span> dpath (<span class="k">\lam</span> k <span class="o">=&gt;</span> rec b (p k))</code></pre></div></div>
 
         
       </section>
@@ -802,7 +857,7 @@ Then the typechecker will insert missing variables and apply the right hand side
     
       
         
-          <li><a href="https://github.com/JetBrains/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+          <li><a href="https://github.com/arend-lang/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
         
       
         

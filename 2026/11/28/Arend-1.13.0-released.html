@@ -1,0 +1,839 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.24.0 by Michael Rose
+  Copyright 2013-2020 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+<html lang="en" class="no-js">
+<head>
+    <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5P98');</script>
+<!-- End Google Tag Manager -->
+    
+<meta charset="utf-8">
+
+
+<!-- begin _includes/seo.html --><title>Arend 1.13.0 released - Arend Theorem Prover</title>
+<meta name="description" content="This release adds directed type theory to the language: covariant binders, the directed interval and directed paths, directed higher inductive types, and a hierarchy of \Cat universes. arend-lib develops ∞-category theory on top of it. The console application gains a daemon and a lint option, metas gain attributes, and arend-lib grows substantially in analysis, integration theory, algebra, and homotopy theory.">
+
+
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Arend Theorem Prover">
+<meta property="og:title" content="Arend 1.13.0 released">
+<meta property="og:url" content="https://arend-lang.github.io/2026/11/28/Arend-1.13.0-released.html">
+
+
+  <meta property="og:description" content="This release adds directed type theory to the language: covariant binders, the directed interval and directed paths, directed higher inductive types, and a hierarchy of \Cat universes. arend-lib develops ∞-category theory on top of it. The console application gains a daemon and a lint option, metas gain attributes, and arend-lib grows substantially in analysis, integration theory, algebra, and homotopy theory.">
+
+
+
+
+
+
+
+
+
+  <meta property="article:published_time" content="2026-11-28T00:00:00+01:00">
+
+
+
+
+
+
+<link rel="canonical" href="https://arend-lang.github.io/2026/11/28/Arend-1.13.0-released.html">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="Arend Theorem Prover Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    
+</head>
+
+<body class="layout--posts">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5P98"
+                  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<nav class="skip-links" aria-label="Skip links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+
+
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
+        
+        <a class="site-title" href="/">
+          Arend Theorem Prover
+          
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a
+                href="/about"
+                
+                
+              >About</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/documentation"
+                
+                
+              >Documentation</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/documentation/getting-started/download"
+                
+                
+              >Download</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/arend-lib"
+                
+                
+              >Arend Library</a>
+            </li></ul>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+<div class="initial-content">
+    
+
+
+
+
+
+<div id="main" role="main">
+  
+
+
+
+  <div class="archive">
+    
+      <h1 id="page-title" class="page__title">Arend 1.13.0 released</h1>
+    
+    
+
+<p>This release adds directed type theory to the language: covariant binders, the directed interval and directed paths, directed higher inductive types, and a hierarchy of <code class="language-plaintext highlighter-rouge">\Cat</code> universes.
+arend-lib develops ∞-category theory on top of it.
+The console application gains a daemon and a lint option, metas gain attributes, and arend-lib grows substantially in analysis, integration theory, algebra, and homotopy theory.</p>
+
+<p>The documentation for the new version of arend-lib is available <a href="/arend-lib/v1.13.0/arend-html-files/Base.html">here</a>
+(see also the <a href="/assets/images/Classes-BaseSet-Precat-SetHom-SubSet-v1.13.0.svg">class graph</a>).</p>
+
+<p>Language updates:</p>
+
+<ul>
+  <li><a href="/documentation/language-reference/prelude#directed-interval-and-directed-paths">Directed type theory</a>: the <a href="/documentation/language-reference/prelude#di">directed interval <code class="language-plaintext highlighter-rouge">DI</code></a>, <a href="/documentation/language-reference/prelude#dpath">directed paths <code class="language-plaintext highlighter-rouge">DPath</code> and <code class="language-plaintext highlighter-rouge">~&gt;</code></a> with <a href="/documentation/language-reference/prelude#idd"><code class="language-plaintext highlighter-rouge">idd</code></a> and <code class="language-plaintext highlighter-rouge">d@</code>, the <a href="/documentation/language-reference/prelude#fill2-and-fill3">fillers <code class="language-plaintext highlighter-rouge">fill2</code> and <code class="language-plaintext highlighter-rouge">fill3</code></a>, <a href="/documentation/language-reference/prelude#coe">directed transport <code class="language-plaintext highlighter-rouge">coe+</code></a>, <a href="/documentation/language-reference/prelude#iso-and-iso_coe"><code class="language-plaintext highlighter-rouge">iso+</code> and <code class="language-plaintext highlighter-rouge">iso+_coe+</code></a>, and the <a href="/documentation/language-reference/prelude#rezk">Rezk axiom <code class="language-plaintext highlighter-rouge">rezk</code></a> in the prelude.</li>
+  <li><a href="/documentation/language-reference/expressions/universes#categories">Universes of categories <code class="language-plaintext highlighter-rouge">\Cat</code></a>, which contain <code class="language-plaintext highlighter-rouge">\Type</code>.
+Prelude definitions such as <a href="/documentation/language-reference/prelude#path"><code class="language-plaintext highlighter-rouge">Path</code>, <code class="language-plaintext highlighter-rouge">=</code></a>, <a href="/documentation/language-reference/prelude#coe-and-coe2"><code class="language-plaintext highlighter-rouge">coe</code></a>, and <a href="/documentation/language-reference/prelude#isocat"><code class="language-plaintext highlighter-rouge">isoCat</code></a> accept categories.</li>
+  <li><a href="/documentation/language-reference/expressions/variance">Variance of binders</a>: binders are invariant by default; <code class="language-plaintext highlighter-rouge">:⁺</code>, <code class="language-plaintext highlighter-rouge">-&gt;⁺</code>, and <code class="language-plaintext highlighter-rouge">\Sigma⁺</code> mark covariant parameters, fields, and <code class="language-plaintext highlighter-rouge">\Sigma</code>-types.
+Variance is checked in <code class="language-plaintext highlighter-rouge">\Pi</code>- and <code class="language-plaintext highlighter-rouge">\Sigma</code>-types, fields, <code class="language-plaintext highlighter-rouge">\data</code> parameters, <a href="/documentation/language-reference/expressions/variance#pattern-matching">patterns</a>, <a href="/documentation/language-reference/expressions/case#covariant-case-arguments"><code class="language-plaintext highlighter-rouge">\case</code></a>, and <a href="/documentation/language-reference/expressions/let#covariant-clauses"><code class="language-plaintext highlighter-rouge">\let</code></a>.
+Goals show the variance of bindings.</li>
+  <li>The <a href="/documentation/language-reference/expressions/universes#release-rule">release rule</a> for <code class="language-plaintext highlighter-rouge">\Sigma</code>-types, <a href="/documentation/language-reference/prelude#resizing">resizing</a> for categories (<code class="language-plaintext highlighter-rouge">Resize+</code>, <code class="language-plaintext highlighter-rouge">ResizeCat</code>), <a href="/documentation/language-reference/prelude#groupoidtype"><code class="language-plaintext highlighter-rouge">GroupoidType</code></a>, and <a href="/documentation/language-reference/prelude#isocat">non-directed univalence for <code class="language-plaintext highlighter-rouge">\Cat</code></a>.</li>
+  <li><a href="/documentation/language-reference/definitions/hits#directed-higher-inductive-types">Directed higher inductive types</a> with strictly attached directed cells, <a href="/documentation/language-reference/definitions/hits#pattern-matching-on-directed-hits">recursive functions on them</a>, <a href="/documentation/language-reference/prelude#idd">matching on <code class="language-plaintext highlighter-rouge">idd</code></a>, and <a href="/documentation/language-reference/expressions/case#covariant-case-arguments">covariant pattern matching in <code class="language-plaintext highlighter-rouge">\case</code></a>.</li>
+  <li><code class="language-plaintext highlighter-rouge">\Pi</code>-types with path types in the codomain, as well as <code class="language-plaintext highlighter-rouge">DPath</code>, can live in a <a href="/documentation/language-reference/expressions/universes#universe-placement-rules">finite universe</a>; improved sort inference.</li>
+  <li><a href="/documentation/language-reference/definitions/metas#attributes">Attributes (<code class="language-plaintext highlighter-rouge">\attr</code>)</a> give definitions to metas such as <a href="/arend-lib/v1.13.0/arend-html-files/Algebra.Meta.html#185310"><code class="language-plaintext highlighter-rouge">positivity</code></a> and <a href="/arend-lib/v1.13.0/arend-html-files/Algebra.Meta.html#185668"><code class="language-plaintext highlighter-rouge">gcongr</code></a>, with instance-like visibility.</li>
+  <li>The <a href="/documentation/language-reference/prelude#fin">implicit coercion</a> from <code class="language-plaintext highlighter-rouge">Nat</code> to <code class="language-plaintext highlighter-rouge">Fin</code> is removed.</li>
+  <li>Faster typechecking (level substitution, comparison, type computation, superclasses, <code class="language-plaintext highlighter-rouge">linarith</code>).</li>
+</ul>
+
+<p>Plugin updates:</p>
+
+<ul>
+  <li>The <a href="/documentation/plugin-manual/refactoring#optimize-imports">import optimizer</a> runs on the Arend server and traces references and instances exactly; fixed “unused import” analysis and optimization of imports with aliases.</li>
+  <li>Binary caches are saved, and <code class="language-plaintext highlighter-rouge">.arc</code> views of modules can be shown; there are options to disable saving them and to enable logging.</li>
+  <li>The info panel renders all comments; <code class="language-plaintext highlighter-rouge">{-</code> <a href="/documentation/language-reference/lexical-structure#comments">always opens a comment</a>, and unclosed comments are reported.</li>
+  <li>Pretty-printed code breaks lines (including coclauses), and trailing doc comments stay in place when <a href="/documentation/plugin-manual/refactoring#code-formatting">reformatting</a>.</li>
+  <li>Bug fixes in goal links in injected editors, structure view navigation, resolving after imports, the impossible elimination quick fix, highlighting, the formatter, inlay positioning, folding, move refactoring, file templates, library upgrades, loading zip libraries, and read actions.</li>
+</ul>
+
+<p>Console application updates:</p>
+
+<ul>
+  <li>A daemon: <code class="language-plaintext highlighter-rouge">arend -d</code> starts it, and later commands are served by it; <code class="language-plaintext highlighter-rouge">--no-daemon</code> bypasses it.</li>
+  <li>The <code class="language-plaintext highlighter-rouge">--lint</code> option reports unused <code class="language-plaintext highlighter-rouge">\import</code> and <code class="language-plaintext highlighter-rouge">\open</code> commands and unused names in them.</li>
+  <li>Module names on the command line accept wildcards, and typechecking individual modules behaves like checking the whole library.</li>
+  <li>The double-checker displays progress; fixed <code class="language-plaintext highlighter-rouge">--show-sizes</code> and <code class="language-plaintext highlighter-rouge">--show-times</code>.</li>
+  <li><code class="language-plaintext highlighter-rouge">-ss</code>, <code class="language-plaintext highlighter-rouge">-fu</code>, <code class="language-plaintext highlighter-rouge">-ch</code>, and <code class="language-plaintext highlighter-rouge">-sc</code> find definitions by their <a href="/documentation/language-reference/definitions#aliases"><code class="language-plaintext highlighter-rouge">\alias</code></a> and accept operator characters in names.</li>
+  <li>Binary caches are loaded definition by definition, written atomically, and invalidated per definition; an unreadable <code class="language-plaintext highlighter-rouge">.arc</code> file is treated as absent.</li>
+  <li>A warning when a library in the library directory shadows the one in the current directory; <code class="language-plaintext highlighter-rouge">--help</code> and <code class="language-plaintext highlighter-rouge">-v</code> exit with code 0.</li>
+  <li>The jar contains only <code class="language-plaintext highlighter-rouge">Prelude.ard</code>.</li>
+</ul>
+
+<p>arend-lib:</p>
+
+<ul>
+  <li><a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/Basics.html">∞-categories</a>: <a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/Groupoid.html">groupoids</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/Opposite.html">opposites</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/SubCat/Full.html">full</a> and <a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/SubCat/Sub.html">non-full</a> subcategories, <a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/Functor/Adjunction.html">adjunctions</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/Yoneda/YonedaLemma.html">the Yoneda lemma</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/HoCat.html">homotopy categories</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/Nerve/Nerve.html">nerves</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/Trunc/CatTrunc.html">truncations</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/OFS/CatOFS.html">orthogonal factorization systems</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/Functor/Initial.html">initial</a> and <a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/Functor/Final.html">final</a> functors, <a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/Functor/TheoremA.html">Quillen’s theorem A</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/Localization/Abstract.html">localizations</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/Localization/CatWeakEq.html">categories with weak equivalences</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/Limit/Pullback.html">pullbacks</a> and <a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/Limit/Pushout.html">pushouts</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/CartesianClosed.html">(locally) cartesian closed categories</a>, and <a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/Stable/StableHCat.html">stable categories</a>.</li>
+  <li>Fibrations: <a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/Fibration/Covariant/LeftFib.html">left</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/Fibration/Contravariant/RightFib.html">right</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/Fibration/Covariant/CocartesianFib.html">cocartesian</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/Fibration/Covariant/LocallyCocartesianFib.html">locally cocartesian</a>, and <a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/Fibration/Contravariant/CartesianMap.html">cartesian</a> fibrations, <a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/Fibration/Univalence/Straightening.html">straightening</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/Kan/LeftKanExt.html">left</a> and <a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/Kan/RightKanExtType.html">right</a> Kan extensions, fiberwise <a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/Localization/Fiberwise.html">localizations</a> and <a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/Opposite/Fiberwise.html">opposites</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/Fibration/Exponent/ExponentLeft.html">exponents of fibrations</a>, and <a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/Fibration/Univalence/DirectedUnivalence.html">directed univalence</a>.</li>
+  <li><a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/Simplicial/SimplicialType.html">Simplicial types</a>: the <a href="/arend-lib/v1.13.0/arend-html-files/src/Category/Simplex.html">simplex category</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/Nerve/Simplicial/SimplicialNerve.html">simplicial nerves</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/Simplicial/Segal.html">Segal</a> and <a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/Simplicial/Complete.html">complete Segal types</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/InfCat/Nerve/Simplicial/Realization.html">geometric realization</a>, and the equivalence between categories and complete Segal types.</li>
+  <li>Integration theory: <a href="/arend-lib/v1.13.0/arend-html-files/src/Algebra/Ordered/TruncRieszSpace.html">truncated Riesz spaces</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/Analysis/Measure/MeasureRing.html">measure rings</a> and <a href="/arend-lib/v1.13.0/arend-html-files/src/Analysis/Integration/IntegrationSpace.html">integration spaces</a> with <a href="/arend-lib/v1.13.0/arend-html-files/src/Analysis/Integration/MeasureIntegrationSpace.html">their adjunction</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/Analysis/Measure/MeasureProduct.html">tensor products</a> and <a href="/arend-lib/v1.13.0/arend-html-files/src/Analysis/Measure/MeasureRing/MeasureRingCompletion.html">completions</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/Analysis/Measure/Lebesgue.html">Lebesgue integration</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/Analysis/Integration/Haar.html">Haar integrals</a> and their uniqueness, the <a href="/arend-lib/v1.13.0/arend-html-files/src/Topology/Locale/StoneYosida.html">Stone–Yosida theorem</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/Analysis/Integration/FullIntegrationSpace.html">full integration spaces</a> and their <a href="/arend-lib/v1.13.0/arend-html-files/src/Analysis/Integration/FunctionalCalculus.html">functional calculus</a>.</li>
+  <li>Lᵖ spaces: <a href="/arend-lib/v1.13.0/arend-html-files/src/Analysis/Integration/L0.html">L⁰</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/Analysis/Integration/Lp.html">Lᵖ</a>, and <a href="/arend-lib/v1.13.0/arend-html-files/src/Analysis/Integration/LInfty.html">L∞</a> with <a href="/arend-lib/v1.13.0/arend-html-files/src/Analysis/Integration/LpCalculus.html">functional calculus</a>; <a href="/arend-lib/v1.13.0/arend-html-files/src/Analysis/Integration/Lp/Holder.html">Hölder</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/Analysis/Integration/FunctionalCalculus/Inequalities.html">Minkowski</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/Arith/Real/Clarkson.html">Clarkson</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/Arith/Real/Young.html">Young</a>, and <a href="/arend-lib/v1.13.0/arend-html-files/src/Arith/Real/Chebyshev.html">Chebyshev</a> inequalities; duality for <a href="/arend-lib/v1.13.0/arend-html-files/src/Analysis/Integration/Lp/Duality.html">Lᵖ</a> and <a href="/arend-lib/v1.13.0/arend-html-files/src/Analysis/Integration/LInfty/Duality.html">L∞</a>; L∞ as a C*-algebra; <a href="/arend-lib/v1.13.0/arend-html-files/src/Topology/HilbertSpace.html">Hilbert spaces</a>.</li>
+  <li>Real analysis: <a href="/arend-lib/v1.13.0/arend-html-files/src/Analysis/Derivative/CoverDerivative.html">derivatives of cover maps</a>, the <a href="/arend-lib/v1.13.0/arend-html-files/src/Analysis/Calculus/MeanValue.html">mean value theorem</a>, the <a href="/arend-lib/v1.13.0/arend-html-files/src/Analysis/Calculus/FundamentalTheorem.html">fundamental theorem of calculus</a>, derivatives of <a href="/arend-lib/v1.13.0/arend-html-files/src/Arith/Exp/Derivative.html">exp</a> and <a href="/arend-lib/v1.13.0/arend-html-files/src/Arith/Log/Derivative.html">log</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/Analysis/Calculus/Convex.html">convex functions</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/Arith/Real/Power.html">real powers</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/Topology/TopAbGroup.html">topological groups</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/Topology/CoverSpace/Urysohn.html">Urysohn functions</a>, and <a href="/arend-lib/v1.13.0/arend-html-files/src/Topology/Compact.html">local compactness</a>.</li>
+  <li>Algebra: <a href="/arend-lib/v1.13.0/arend-html-files/src/Algebra/Group/Sylow.html">Sylow theorems</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/Arith/Nat/Fermat.html">Fermat’s little theorem</a>, the <a href="/arend-lib/v1.13.0/arend-html-files/src/Algebra/Linear/Matrix/Jordan.html">Jordan canonical form</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/Algebra/Field/SeparableClosure.html">separable</a> and <a href="/arend-lib/v1.13.0/arend-html-files/src/Algebra/Field/Perfect.html">perfect</a> extensions, <a href="/arend-lib/v1.13.0/arend-html-files/src/Algebra/Field/PrimitiveElement.html">primitive elements</a>, basics of <a href="/arend-lib/v1.13.0/arend-html-files/src/Algebra/Field/Galois/Fundamental.html">Galois theory</a>, a preliminary <a href="/arend-lib/v1.13.0/arend-html-files/src/Arith/Complex/FTA.html">fundamental theorem of algebra</a>, and <a href="/arend-lib/v1.13.0/arend-html-files/src/Algebra/Ring/Ideal.html">ideals of rngs</a>.</li>
+  <li>Homotopy theory: <a href="/arend-lib/v1.13.0/arend-html-files/src/Homotopy/Connectivity.html">n-connectedness</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/Homotopy/HomotopyGroup.html">homotopy groups</a> and <a href="/arend-lib/v1.13.0/arend-html-files/src/Homotopy/FiberSequence/Exact.html">long exact sequences</a>, the <a href="/arend-lib/v1.13.0/arend-html-files/src/Homotopy/Freudenthal.html">Freudenthal suspension theorem</a>, the <a href="/arend-lib/v1.13.0/arend-html-files/src/Homotopy/Hopf.html">Hopf fibration</a>, the <a href="/arend-lib/v1.13.0/arend-html-files/src/Homotopy/VanKampen.html">van Kampen theorem</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/Homotopy/Whitehead/Principle.html">Whitehead’s theorem</a>, <a href="/arend-lib/v1.13.0/arend-html-files/src/Homotopy/EilenbergMacLane/Definition.html">Eilenberg–MacLane spaces</a>, and <a href="/arend-lib/v1.13.0/arend-html-files/src/Homotopy/Cover/Basic.html">covering spaces</a>.</li>
+  <li>Tactics: the <a href="/arend-lib/v1.13.0/arend-html-files/Algebra.Meta.html#185310"><code class="language-plaintext highlighter-rouge">positivity</code></a> and <a href="/arend-lib/v1.13.0/arend-html-files/Algebra.Meta.html#185668"><code class="language-plaintext highlighter-rouge">gcongr</code></a> metas, <a href="/documentation/standard-tactics/algebra-meta#linarith"><code class="language-plaintext highlighter-rouge">linarith</code></a> for ordered monoids and groups, and clearing denominators in <a href="/documentation/standard-tactics/paths-meta#simplify"><code class="language-plaintext highlighter-rouge">simplify</code></a>.</li>
+</ul>
+
+
+<ul class="taxonomy__index">
+  
+  
+    <li>
+      <a href="#2026">
+        <strong>2026</strong> <span class="taxonomy__count">3</span>
+      </a>
+    </li>
+  
+    <li>
+      <a href="#2025">
+        <strong>2025</strong> <span class="taxonomy__count">1</span>
+      </a>
+    </li>
+  
+    <li>
+      <a href="#2024">
+        <strong>2024</strong> <span class="taxonomy__count">1</span>
+      </a>
+    </li>
+  
+    <li>
+      <a href="#2022">
+        <strong>2022</strong> <span class="taxonomy__count">3</span>
+      </a>
+    </li>
+  
+    <li>
+      <a href="#2021">
+        <strong>2021</strong> <span class="taxonomy__count">2</span>
+      </a>
+    </li>
+  
+    <li>
+      <a href="#2020">
+        <strong>2020</strong> <span class="taxonomy__count">5</span>
+      </a>
+    </li>
+  
+    <li>
+      <a href="#2019">
+        <strong>2019</strong> <span class="taxonomy__count">3</span>
+      </a>
+    </li>
+  
+</ul>
+
+
+
+
+  <section id="2026" class="taxonomy__section">
+    <h2 class="archive__subtitle">2026</h2>
+    <div class="entries-list">
+      
+        
+
+
+
+
+<div class="list__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/2026/11/28/Arend-1.13.0-released.html" rel="permalink">Arend 1.13.0 released
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">This release adds directed type theory to the language: covariant binders, the directed interval and directed paths, directed higher inductive types, and a h...</p>
+  </article>
+</div>
+
+      
+        
+
+
+
+
+<div class="list__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/2026/08/10/Arend-paper.html" rel="permalink">Paper on Arend
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">The paper Theorem prover Arend is now finished. It touches the following topics:
+</p>
+  </article>
+</div>
+
+      
+        
+
+
+
+
+<div class="list__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/2026/08/04/Arend-1.12.0-released.html" rel="permalink">Arend 1.12.0 released
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">This release includes a major internal overhaul of the universe/level system, an opt-in binary caching mode for the CLI,
+and substantial additions to arend-l...</p>
+  </article>
+</div>
+
+      
+    </div>
+    <a href="#page-title" class="back-to-top">Back to Top &uarr;</a>
+  </section>
+
+  <section id="2025" class="taxonomy__section">
+    <h2 class="archive__subtitle">2025</h2>
+    <div class="entries-list">
+      
+        
+
+
+
+
+<div class="list__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/2025/12/11/Arend-1.11.0-released.html" rel="permalink">Arend 1.11.0 released
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">This release focuses primarily on internal enhancements aimed at improving overall stability.
+</p>
+  </article>
+</div>
+
+      
+    </div>
+    <a href="#page-title" class="back-to-top">Back to Top &uarr;</a>
+  </section>
+
+  <section id="2024" class="taxonomy__section">
+    <h2 class="archive__subtitle">2024</h2>
+    <div class="entries-list">
+      
+        
+
+
+
+
+<div class="list__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/2024/07/05/Arend-1.10.0-released.html" rel="permalink">Arend 1.10.0 released
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">Language updates:
+</p>
+  </article>
+</div>
+
+      
+    </div>
+    <a href="#page-title" class="back-to-top">Back to Top &uarr;</a>
+  </section>
+
+  <section id="2022" class="taxonomy__section">
+    <h2 class="archive__subtitle">2022</h2>
+    <div class="entries-list">
+      
+        
+
+
+
+
+<div class="list__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/2022/12/05/Arend-1.9.0-released.html" rel="permalink">Arend 1.9.0 released
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">Language updates:
+</p>
+  </article>
+</div>
+
+      
+        
+
+
+
+
+<div class="list__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/2022/04/15/Arend-1.8.0-released.html" rel="permalink">Arend 1.8.0 released
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">Language updates:
+</p>
+  </article>
+</div>
+
+      
+        
+
+
+
+
+<div class="list__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/2022/02/08/New-IntelliJ-Arend-tutorial.html" rel="permalink">New IntelliJ Arend tutorial
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">There is a new tutorial on interactive theorem proving with IntelliJ Arend. 
+Check it out to learn about the features of IntelliJ Arend that speed-up theorem...</p>
+  </article>
+</div>
+
+      
+    </div>
+    <a href="#page-title" class="back-to-top">Back to Top &uarr;</a>
+  </section>
+
+  <section id="2021" class="taxonomy__section">
+    <h2 class="archive__subtitle">2021</h2>
+    <div class="entries-list">
+      
+        
+
+
+
+
+<div class="list__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/2021/09/06/Arend-1.7.0-released.html" rel="permalink">Arend 1.7.0 released
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">Language updates:
+</p>
+  </article>
+</div>
+
+      
+        
+
+
+
+
+<div class="list__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/2021/02/28/Arend-1.6.0-released.html" rel="permalink">Arend 1.6.0 released
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">Language updates:
+
+  Built-in finite types
+  \default implementations
+  \coerce to function types
+  \coerce for fields and constructors
+  \have declaration
+ ...</p>
+  </article>
+</div>
+
+      
+    </div>
+    <a href="#page-title" class="back-to-top">Back to Top &uarr;</a>
+  </section>
+
+  <section id="2020" class="taxonomy__section">
+    <h2 class="archive__subtitle">2020</h2>
+    <div class="entries-list">
+      
+        
+
+
+
+
+<div class="list__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/2020/10/10/Arend-1.5.0-released.html" rel="permalink">Arend 1.5.0 released
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">Language updates:
+
+  String literals, which can be used in meta code
+  Meta resolvers, which can be used to modify the scoping rules for meta definitions
+  \...</p>
+  </article>
+</div>
+
+      
+        
+
+
+
+
+<div class="list__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/2020/06/29/Arend-1.4.0-released.html" rel="permalink">Arend 1.4.0 released
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">Language updates:
+
+  Implicit lambdas.
+  Tests directory can be used to store files with tests, examples, and other code which is not a part of the library.
+...</p>
+  </article>
+</div>
+
+      
+        
+
+
+
+
+<div class="list__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/2020/06/14/tutorial-part-II.html" rel="permalink">Tutorial Part II
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">The second part of our tutorial is ready.
+</p>
+  </article>
+</div>
+
+      
+        
+
+
+
+
+<div class="list__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/2020/04/13/Arend-1.3.0-released.html" rel="permalink">Arend 1.3.0 released
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">We implemented language extensions.
+This can be used to implement custom operations on the abstract syntax tree which are not supported by the language.
+They...</p>
+  </article>
+</div>
+
+      
+        
+
+
+
+
+<div class="list__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/2020/01/17/tutorial-part-I.html" rel="permalink">The first part of our tutorial is ready
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">We finished the first part of our new tutorial.
+It covers all the basic constructions of Arend.
+It does not mention anything related to homotopy theory.
+This...</p>
+  </article>
+</div>
+
+      
+    </div>
+    <a href="#page-title" class="back-to-top">Back to Top &uarr;</a>
+  </section>
+
+  <section id="2019" class="taxonomy__section">
+    <h2 class="archive__subtitle">2019</h2>
+    <div class="entries-list">
+      
+        
+
+
+
+
+<div class="list__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/2019/12/16/Arend-1.2.0-released.html" rel="permalink">Arend 1.2.0 released
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">We implemented a few features related to classes and pattern matching.
+One of these features is pattern matching on idp : a = a, which can be used instead of...</p>
+  </article>
+</div>
+
+      
+        
+
+
+
+
+<div class="list__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/2019/10/01/Arend-1.1.0-released.html" rel="permalink">Arend 1.1.0 released
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">Arend now has proof irrelevant universe of proposition and the plugin can run the typechecker automatically in background.
+</p>
+  </article>
+</div>
+
+      
+        
+
+
+
+
+<div class="list__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/2019/07/17/Arend-1.0.0-released.html" rel="permalink">Arend 1.0.0 released
+</a>
+      
+    </h2>
+    
+
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">The first version of Arend is released!
+</p>
+  </article>
+</div>
+
+      
+    </div>
+    <a href="#page-title" class="back-to-top">Back to Top &uarr;</a>
+  </section>
+
+
+  </div>
+</div>
+
+</div>
+
+
+
+<div id="footer" class="page__footer">
+    <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        
+
+
+<div class="page__footer-follow">
+  <ul class="social-icons">
+    
+
+    
+      
+        
+          <li><a href="https://github.com/arend-lang/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+        
+      
+        
+          <li><a href="https://twitter.com/ArendLang" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-twitter" aria-hidden="true"></i> Twitter</a></li>
+        
+      
+    
+
+    
+      <li><a href="/feed.xml"><i class="fas fa-fw fa-square-rss" aria-hidden="true"></i> Feed</a></li>
+    
+  </ul>
+</div>
+
+
+<div class="page__footer-copyright">&copy; 2026 <a href="https://arend-lang.github.io">Arend Theorem Prover</a>. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+    </footer>
+</div>
+
+
+
+  <script src="/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>

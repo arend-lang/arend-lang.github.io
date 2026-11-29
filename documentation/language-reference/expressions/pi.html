@@ -446,6 +446,13 @@
 
                 
 
+                <li><a href="/documentation/language-reference/expressions/variance" class="">&nbsp;&nbsp;&nbsp;&nbsp;Variance</a></li>
+              
+                
+                
+
+                
+
                 <li><a href="/documentation/language-reference/expressions/let" class="">&nbsp;&nbsp;&nbsp;&nbsp;Let</a></li>
               
                 
@@ -607,6 +614,11 @@ of type <span class="inl-highlight">B[a/x]</span>.</p>
 
 <p>An expression of the form <span class="inl-highlight"><span class="k">\lam</span> x <span class="o">=&gt;</span> f x</span> is equivalent to <span class="inl-highlight">f</span> if <span class="inl-highlight">x</span> is not free in <span class="inl-highlight">f</span> (eta equivalence for Pi types).</p>
 
+<p>Parameters of Pi types and lambdas can be <a href="variance">covariant</a>.
+The type <span class="inl-highlight">A <span class="o">-&gt;⁺</span> B</span> consists of functions that are covariant in their argument,
+<span class="inl-highlight"><span class="k">\Pi</span> (x <span class="o">:</span> A) <span class="o">-&gt;⁺</span> B</span> is a Pi type in which all parameters are covariant,
+and <span class="inl-highlight"><span class="k">\lam</span> x <span class="o">=&gt;⁺</span> e</span> is a lambda with covariant parameters.</p>
+
 <h1 id="pattern-matching">Pattern matching</h1>
 
 <p>It is possible to use pattern matching in lambda parameters with the following syntax: <span class="inl-highlight"><span class="k">\lam</span> (p) <span class="o">=&gt;</span> e</span>, where <span class="inl-highlight">p</span> is a pattern.
@@ -676,7 +688,7 @@ Lambda is never inserted in case arguments, anonymous class extensions, after <s
     
       
         
-          <li><a href="https://github.com/JetBrains/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+          <li><a href="https://github.com/arend-lang/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
         
       
         

@@ -530,7 +530,7 @@
           <aside class="sidebar__right sticky">
             <nav class="toc">
               <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> Prelude</h4></header>
-              <ul class="toc__menu"><li><a href="#nat-and-int">Nat and Int</a></li><li><a href="#fin">Fin</a></li><li><a href="#array">Array</a></li><li><a href="#interval-and-squeeze-functions">Interval and squeeze functions</a></li><li><a href="#path">Path</a></li><li><a href="#pathinprop">Path.inProp</a></li><li><a href="#idp">idp</a></li><li><a href="#coe-and-coe2">coe and coe2</a></li><li><a href="#iso">iso</a></li></ul>
+              <ul class="toc__menu"><li><a href="#nat-and-int">Nat and Int</a></li><li><a href="#fin">Fin</a></li><li><a href="#array">Array</a></li><li><a href="#interval-and-squeeze-functions">Interval and squeeze functions</a></li><li><a href="#path">Path</a></li><li><a href="#pathinprop">Path.inProp</a></li><li><a href="#idp">idp</a></li><li><a href="#coe-and-coe2">coe and coe2</a></li><li><a href="#iso">iso</a></li><li><a href="#isocat">isoCat</a></li><li><a href="#directed-interval-and-directed-paths">Directed interval and directed paths</a><ul><li><a href="#di">DI</a></li><li><a href="#dpath">DPath</a></li><li><a href="#idd">idd</a></li><li><a href="#fill2-and-fill3">fill2 and fill3</a></li><li><a href="#coe">coe+</a></li><li><a href="#iso-and-iso_coe">iso+ and iso+_coe+</a></li><li><a href="#rezk">rezk</a></li></ul></li><li><a href="#resizing">Resizing</a></li><li><a href="#groupoidtype">GroupoidType</a></li></ul>
             </nav>
           </aside>
         
@@ -564,7 +564,12 @@ suc n - suc m <span class="o">=&gt;</span> n - m</code></pre></div></div>
 <h1 id="fin">Fin</h1>
 
 <p>The type <span class="inl-highlight">Fin n</span> is a subtype of <span class="inl-highlight">Nat</span> and also a subtype of <span class="inl-highlight">Fin (suc n)</span>.
-Constructors of <span class="inl-highlight">Nat</span> are also constructors of <span class="inl-highlight">Fin n</span>: <span class="inl-highlight">zero</span> has type <span class="inl-highlight">Fin (suc n)</span> and if <span class="inl-highlight">x <span class="o">:</span> Fin n</span>, then <span class="inl-highlight">suc x <span class="o">:</span> Fin (suc n)</span>.</p>
+Constructors of <span class="inl-highlight">Nat</span> are also constructors of <span class="inl-highlight">Fin n</span>: <span class="inl-highlight">zero</span> has type <span class="inl-highlight">Fin (suc n)</span> and if <span class="inl-highlight">x <span class="o">:</span> Fin n</span>, then <span class="inl-highlight">suc x <span class="o">:</span> Fin (suc n)</span>.
+Numerals can be used as elements of <span class="inl-highlight">Fin n</span> if they are less than <span class="inl-highlight">n</span>.</p>
+
+<p>There is no implicit coercion from <span class="inl-highlight">Nat</span> to <span class="inl-highlight">Fin (suc n)</span>.
+To convert a natural number <span class="inl-highlight">k</span> to an element of <span class="inl-highlight">Fin (suc n)</span>, use <span class="inl-highlight">k Nat.mod suc n</span>
+(arend-lib also defines <span class="inl-highlight">finMod</span> in <span class="inl-highlight">Arith.Nat</span>).</p>
 
 <h1 id="array">Array</h1>
 
@@ -613,6 +618,9 @@ For example, if you write <span class="inl-highlight"><span class="k">\func</spa
     Actual: <span class="n">0</span>
   In: path (<span class="k">\lam</span> <span class="u">_</span> <span class="o">=&gt;</span> <span class="n">0</span>)
   While processing: test</code></pre></div></div>
+
+<p>The type family <span class="inl-highlight">A</span> of a path type may be a family of <a href="expressions/universes#categories">categories</a>,
+and functions <span class="inl-highlight"><span class="o">=</span></span>, <span class="inl-highlight">idp</span>, <span class="inl-highlight"><span class="o">@</span></span>, <span class="inl-highlight">coe</span>, and <span class="inl-highlight">coe2</span> can be applied to categories as well.</p>
 
 <p>The homotopy level of the universe, which is the type of <span class="inl-highlight">Path</span>, is also computed differently. If -1 ≤ n and
 <span class="inl-highlight">A</span> is in a universe of (n+1)-types, then <span class="inl-highlight">Path A a a&#39;</span> is in a universe of n-types. Otherwise, it has the same
@@ -681,6 +689,113 @@ over the interval.</p>
 <p>The definition of <span class="inl-highlight">iso</span> is not correct since it uses pattern matching on the interval.
 This definition implies the univalence axiom.</p>
 
+<h1 id="isocat">isoCat</h1>
+
+<p>The function <span class="inl-highlight">isoCat</span> is an analogue of <span class="inl-highlight">iso</span> for <a href="expressions/universes#categories">categories</a>.
+It takes <a href="expressions/variance">functors</a> <span class="inl-highlight">f <span class="o">:</span> A <span class="o">-&gt;⁺</span> B</span> and <span class="inl-highlight">g <span class="o">:</span> B <span class="o">-&gt;⁺</span> A</span> that are inverse to each other and
+returns a path between <span class="inl-highlight">A</span> and <span class="inl-highlight">B</span> in <span class="inl-highlight"><span class="kt">\Cat</span></span>.
+Similarly to <span class="inl-highlight">iso</span>, it is not correct since it uses pattern matching on the interval, and it implies the univalence axiom for categories.
+The function <span class="inl-highlight">coe</span> satisfies the following reduction rule:</p>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>coe (<span class="k">\lam</span> i <span class="o">=&gt;</span> isoCat f g p q i) a right <span class="o">=&gt;</span> f a</code></pre></div></div>
+
+<h1 id="directed-interval-and-directed-paths">Directed interval and directed paths</h1>
+
+<p>Prelude contains basic definitions of directed type theory, which is used to work with <a href="expressions/universes#categories">categories</a>.
+Functions on categories usually have <a href="expressions/variance">covariant</a> parameters.</p>
+
+<h2 id="di">DI</h2>
+
+<p>The <em>directed interval</em> <span class="inl-highlight"><span class="k">\data</span> DI <span class="o">|</span> dleft <span class="o">|</span> dright</span> is a category with two objects and one morphism from <span class="inl-highlight">dleft</span> to <span class="inl-highlight">dright</span>.
+It lives in <span class="inl-highlight"><span class="kt">\Cat0</span></span> and is not a type.
+Similarly to <span class="inl-highlight">I</span>, it has a hidden morphism between its constructors, so pattern matching on <span class="inl-highlight">DI</span> is restricted:
+it is allowed only for invariant parameters.
+Functions on <span class="inl-highlight">DI</span> with covariant parameters can be defined by means of <span class="inl-highlight">coe+</span>, <span class="inl-highlight">fill2</span>, and <span class="inl-highlight">fill3</span>.</p>
+
+<h2 id="dpath">DPath</h2>
+
+<p>Directed paths are defined similarly to paths:</p>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\data</span> DPath (C <span class="o">:⁺</span> DI <span class="o">-&gt;⁺</span> <span class="kt">\Cat</span>) (a <span class="o">:⁺</span> C dleft) (b <span class="o">:⁺</span> C dright) <span class="o">:</span> <span class="kt">\Type</span>
+  <span class="o">|</span> dpath (f <span class="o">:⁺</span> <span class="k">\Pi</span> (i <span class="o">:</span> DI) <span class="o">-&gt;⁺</span> C i)</code></pre></div></div>
+<p>Just like <span class="inl-highlight">Path</span>, this definition is not correct since it consists only of functions <span class="inl-highlight">f</span> such that
+<span class="inl-highlight">f dleft <span class="o">=&gt;</span> a</span> and <span class="inl-highlight">f dright <span class="o">=&gt;</span> b</span>.
+The infix form of directed paths in a fixed category is <span class="inl-highlight">a ~&gt; b</span>, and the function <span class="inl-highlight">d@</span> applies a directed path to an element of <span class="inl-highlight">DI</span>.
+It satisfies the following rules:</p>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>dpath f d@ i <span class="o">=&gt;</span> f i
+p d@ dleft <span class="o">=&gt;</span> a
+p d@ dright <span class="o">=&gt;</span> b
+dpath (<span class="k">\lam</span> i <span class="o">=&gt;</span> p d@ i) <span class="o">==</span> p</code></pre></div></div>
+
+<p>There is an implicit coercion between directed paths and functions of type <span class="inl-highlight"><span class="k">\Pi</span> (i <span class="o">:</span> DI) <span class="o">-&gt;⁺</span> C i</span>
+which inserts <span class="inl-highlight">dpath</span> and <span class="inl-highlight">d@</span> automatically.</p>
+
+<p>If <span class="inl-highlight">C <span class="o">:</span> <span class="kt">\Cat</span> p</span> and <span class="inl-highlight">a b <span class="o">:</span> C</span>, then <span class="inl-highlight">a ~&gt; b</span> lives in <span class="inl-highlight"><span class="kt">\Type</span> p</span>
+(see <a href="expressions/universes#universe-placement-rules">Universe placement rules</a> for details).</p>
+
+<h2 id="idd">idd</h2>
+
+<p>The constructor <span class="inl-highlight">idd</span> is the identity morphism <span class="inl-highlight">dpath (<span class="k">\lam</span> <span class="u">_</span> <span class="o">=&gt;</span> a)</span>.
+Similarly to <span class="inl-highlight">idp</span>, it can be used as a pattern, which gives the directed version of J:</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\func</span> J {C <span class="o">:</span> <span class="kt">\Type</span>} {a <span class="o">:</span> C} (B <span class="o">:</span> <span class="k">\Pi</span> {a&#39; <span class="o">:</span> C} <span class="o">-&gt;</span> a ~&gt; a&#39; <span class="o">-&gt;</span> <span class="kt">\Type</span>) (b <span class="o">:</span> B idd) {a&#39; <span class="o">:</span> C} (p <span class="o">:</span> a ~&gt; a&#39;) <span class="o">:</span> B p <span class="k">\elim</span> p
+  <span class="o">|</span> idd <span class="o">=&gt;</span> b</code></pre></div></div>
+
+<p>The same restrictions as for <span class="inl-highlight">idp</span> apply.
+Moreover, the type of the endpoints must be a type rather than a category, and if the directed path is a covariant parameter,
+the endpoint that is a variable must also be a covariant parameter.</p>
+
+<h2 id="fill2-and-fill3">fill2 and fill3</h2>
+
+<p>The functions <span class="inl-highlight">fill2</span> and <span class="inl-highlight">fill3</span> fill horns in categories.
+The function <span class="inl-highlight">fill2</span> takes morphisms <span class="inl-highlight">f <span class="o">:</span> a ~&gt; b</span> and <span class="inl-highlight">g <span class="o">:</span> b ~&gt; c</span> and returns a 2-simplex
+<span class="inl-highlight">fill2 f g <span class="o">:</span> DI <span class="o">-&gt;⁺</span> DI <span class="o">-&gt;⁺</span> C</span> with the following boundary:</p>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>fill2 f g dleft j <span class="o">=&gt;</span> a
+fill2 f g dright j <span class="o">=&gt;</span> g j
+fill2 f g i dleft <span class="o">=&gt;</span> f i</code></pre></div></div>
+<p>The remaining side <span class="inl-highlight">dpath (<span class="k">\lam</span> i <span class="o">=&gt;</span> fill2 f g i dright) <span class="o">:</span> a ~&gt; c</span> is the composition of <span class="inl-highlight">f</span> and <span class="inl-highlight">g</span>.</p>
+
+<p>Similarly, the function <span class="inl-highlight">fill3</span> takes five faces of a 3-simplex and fills it.
+The first (dummy) argument of <span class="inl-highlight">fill3</span> should be <span class="inl-highlight">()</span>.
+These functions are not correct since they are defined by pattern matching on covariant <span class="inl-highlight">DI</span>.</p>
+
+<h2 id="coe">coe+</h2>
+
+<p>The function <span class="inl-highlight">coe+</span> is the directed analogue of <span class="inl-highlight">coe</span>:</p>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\func</span> coe+ (C <span class="o">:⁺</span> DI <span class="o">-&gt;⁺</span> <span class="kt">\Type</span>) (a <span class="o">:⁺</span> C dleft) (i <span class="o">:⁺</span> DI) <span class="o">:</span> C i <span class="k">\elim</span> i
+  <span class="o">|</span> dleft <span class="o">=&gt;</span> a</code></pre></div></div>
+<p>That is, every covariant family of types is a covariant functor and directed paths in <span class="inl-highlight"><span class="kt">\Type</span></span> can be transported along.
+Note that, unlike <span class="inl-highlight">coe</span>, the function <span class="inl-highlight">coe+</span> does not reduce on constant families:
+<span class="inl-highlight">coe+ (<span class="k">\lam</span> <span class="u">_</span> <span class="o">=&gt;</span> A) a i</span> does not evaluate to <span class="inl-highlight">a</span>.</p>
+
+<h2 id="iso-and-iso_coe">iso+ and iso+_coe+</h2>
+
+<p>The function <span class="inl-highlight">iso+</span> is the directed analogue of <span class="inl-highlight">iso</span>:
+it turns a function <span class="inl-highlight">f <span class="o">:</span> A <span class="o">-&gt;⁺</span> B</span> between types into a directed path <span class="inl-highlight">iso+ f <span class="o">:</span> A ~&gt; B</span> in <span class="inl-highlight"><span class="kt">\Type</span></span>.
+The function <span class="inl-highlight">coe+</span> satisfies the following reduction rule:</p>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>coe+ (<span class="k">\lam</span> i <span class="o">=&gt;</span> iso+ f i) a dright <span class="o">=&gt;</span> f a</code></pre></div></div>
+
+<p>The function <span class="inl-highlight">iso+_coe+</span> gives a path between every directed path <span class="inl-highlight">p <span class="o">:</span> A ~&gt; B</span> in <span class="inl-highlight"><span class="kt">\Type</span></span>
+and <span class="inl-highlight">iso+</span> of the transport along it.
+Together, these functions imply directed univalence: <span class="inl-highlight">A ~&gt; B</span> is equivalent to <span class="inl-highlight">A <span class="o">-&gt;⁺</span> B</span>.</p>
+
+<h2 id="rezk">rezk</h2>
+
+<p>The function <span class="inl-highlight">rezk</span> is an axiom (it does not have a body) which states that every category is Rezk complete,
+that is, isomorphisms in a category give rise to paths.</p>
+
+<h1 id="resizing">Resizing</h1>
+
+<p>The data types <span class="inl-highlight">Resize+</span> and <span class="inl-highlight">ResizeCat</span> are resizing axioms.
+The data type <span class="inl-highlight">Resize+.{u} F small lift y</span> is equivalent to <span class="inl-highlight">F y</span>.
+It is a covariant family which lives in <span class="inl-highlight"><span class="kt">\Type</span> u</span> for a family <span class="inl-highlight">F <span class="o">:</span> C <span class="o">-&gt;⁺</span> <span class="kt">\Type</span></span> of types
+equivalent to types in <span class="inl-highlight"><span class="kt">\Type</span> u</span> (<span class="inl-highlight">small</span>) together with lifts of morphisms (<span class="inl-highlight">lift</span>).
+Similarly, the data type <span class="inl-highlight">ResizeCat.{u}</span> is equivalent to a category <span class="inl-highlight">C</span> and lives in <span class="inl-highlight"><span class="kt">\Cat</span> u</span>
+if the type <span class="inl-highlight">DI <span class="o">-&gt;⁺</span> C</span> of morphisms of <span class="inl-highlight">C</span> is equivalent to a type in <span class="inl-highlight"><span class="kt">\Type</span> u</span>.</p>
+
+<h1 id="groupoidtype">GroupoidType</h1>
+
+<p>The data type <span class="inl-highlight">GroupoidType C Cg</span> is equivalent to a category <span class="inl-highlight">C</span> in which every morphism comes from a path (<span class="inl-highlight">Cg</span>).
+It lives in <span class="inl-highlight"><span class="kt">\Type</span></span>, that is, groupoids are types.</p>
+
         
       </section>
 
@@ -729,7 +844,7 @@ This definition implies the univalence axiom.</p>
     
       
         
-          <li><a href="https://github.com/JetBrains/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+          <li><a href="https://github.com/arend-lang/Arend" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
         
       
         
